@@ -1,5 +1,6 @@
 import React from "react";
-import { FaGithub, FaLinkedinIn, FaXTwitter, FaEnvelope } from "react-icons/fa6";
+import { FaGithub, FaLinkedinIn, FaXTwitter, FaEnvelope, FaInstagram } from "react-icons/fa6";
+import { SiLeetcode } from "react-icons/si";
 import { ExternalLink } from "lucide-react";
 import { SocialLink } from "@/types/social";
 import { cn } from "@/lib/utils";
@@ -29,6 +30,11 @@ export function SocialLinksList({
       case "twitter":
       case "x":
         return <FaXTwitter className="w-3.5 h-3.5" />;
+      case "leetcode":
+        return <SiLeetcode className="w-3.5 h-3.5" />;
+      case "instagram":
+      case "ig":
+        return <FaInstagram className="w-3.5 h-3.5" />;
       default:
         return <ExternalLink className="w-3.5 h-3.5" />;
     }

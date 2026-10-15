@@ -5,7 +5,15 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TerminalWindow } from "@/components/ui/TerminalWindow";
 import { SocialLinksList } from "@/components/ui/SocialLinksList";
 import { Button } from "@/components/ui/Button";
-import { Terminal, CheckCircle2, Cpu, Code2, Rocket, ArrowRight } from "lucide-react";
+import ProfileCardWrapper from "@/components/ui/ProfileCardWrapper";
+import {
+  Terminal,
+  CheckCircle2,
+  Cpu,
+  Code2,
+  Rocket,
+  ArrowRight,
+} from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About",
@@ -46,13 +54,17 @@ export default async function AboutPage() {
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
-          {/* Main Biography Content (7 cols) */}
+          {/* Main Biography Content */}
           <div className="lg:col-span-7 space-y-6 font-mono text-sm sm:text-base text-[#9ca3af] leading-relaxed">
             {profile.bio.map((paragraph, index) => (
-              <div key={index} className="p-4 sm:p-5 bg-[#0c1410] border border-[#1d3c2e]">
+              <div
+                key={index}
+                className="p-4 sm:p-5 bg-[#0c1410] border border-[#1d3c2e]"
+              >
                 <div className="text-xs text-[#00ff66] mb-2 font-bold">
-                  // SECTION_0{index + 1}
+                  {`// SECTION_0${index + 1}`}
                 </div>
+
                 <p className="text-[#a7f3d0]">{paragraph}</p>
               </div>
             ))}
@@ -66,6 +78,7 @@ export default async function AboutPage() {
               >
                 VIEW ENGINEERING WORK
               </Button>
+
               <Button
                 href="/contact"
                 variant="secondary"
@@ -76,8 +89,29 @@ export default async function AboutPage() {
             </div>
           </div>
 
-          {/* Right Column: Identity Card & Philosophy (5 cols) */}
+          {/* Right Column: Profile Card, Identity & Philosophy */}
           <div className="lg:col-span-5 space-y-6">
+            {/* Interactive Profile Card */}
+            <div className="flex justify-center">
+              <ProfileCardWrapper
+                name={profile.name}
+                title={profile.role}
+                handle="adityapatil"
+                status={profile.status}
+                avatarUrl="/images/aditya.png"
+                miniAvatarUrl="/images/aditya.png"
+                holo={0.8}
+                glare={0.5}
+                tiltStrength={12}
+                parallax={8}
+                radius={16}
+                enableTilt
+                intro
+                showUserInfo
+                theme="dark"
+              />
+            </div>
+
             {/* System Profile Spec */}
             <TerminalWindow
               title="DEV_PROFILE.SPEC"
@@ -86,27 +120,42 @@ export default async function AboutPage() {
             >
               <div className="flex items-center justify-between pb-2 border-b border-[#14231b]">
                 <span className="text-[#34d399]/70">NAME:</span>
-                <span className="text-[#f3f4f6] font-bold">{profile.name}</span>
+                <span className="text-[#f3f4f6] font-bold">
+                  {profile.name}
+                </span>
               </div>
+
               <div className="flex items-center justify-between pb-2 border-b border-[#14231b]">
                 <span className="text-[#34d399]/70">ROLE:</span>
-                <span className="text-[#00ff66] font-semibold">{profile.role}</span>
+                <span className="text-[#00ff66] font-semibold">
+                  {profile.role}
+                </span>
               </div>
+
               <div className="flex items-center justify-between pb-2 border-b border-[#14231b]">
                 <span className="text-[#34d399]/70">LOCATION:</span>
-                <span className="text-[#d1fae5]">{profile.location}</span>
+                <span className="text-[#d1fae5]">
+                  {profile.location}
+                </span>
               </div>
+
               <div className="flex items-center justify-between pb-2 border-b border-[#14231b]">
                 <span className="text-[#34d399]/70">STATUS:</span>
-                <span className="text-[#00ff66]">{profile.status}</span>
+                <span className="text-[#00ff66]">
+                  {profile.status}
+                </span>
               </div>
+
               <div className="pt-2">
-                <span className="text-[#34d399]/70 block mb-2">NETWORK_NODES:</span>
+                <span className="text-[#34d399]/70 block mb-2">
+                  NETWORK_NODES:
+                </span>
+
                 <SocialLinksList links={socialLinks} />
               </div>
             </TerminalWindow>
 
-            {/* Philosophy */}
+            {/* Engineering Philosophy */}
             <div className="terminal-box bg-[#0c1410] p-5 border border-[#1d3c2e]">
               <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#00ff66] uppercase mb-4 pb-2 border-b border-[#14231b]">
                 <Terminal className="w-4 h-4 text-[#34d399]" />
@@ -115,7 +164,10 @@ export default async function AboutPage() {
 
               <ul className="space-y-3 font-mono text-xs text-[#a7f3d0]">
                 {profile.philosophy.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5">
+                  <li
+                    key={idx}
+                    className="flex items-start gap-2.5"
+                  >
                     <CheckCircle2 className="w-4 h-4 text-[#00ff66] shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
@@ -128,7 +180,7 @@ export default async function AboutPage() {
         {/* Technical Focus Areas */}
         <div className="pt-8 border-t border-[#14231b]">
           <h3 className="text-sm font-mono font-bold tracking-wider text-[#d1fae5] uppercase mb-6 flex items-center gap-2">
-            <span className="text-[#00ff66]">{`>`}</span>
+            <span className="text-[#00ff66]">{">"}</span>
             <span>CORE_SPECIALIZATIONS</span>
           </h3>
 
@@ -140,10 +192,12 @@ export default async function AboutPage() {
               >
                 <div className="flex items-center gap-2">
                   {area.icon}
+
                   <h4 className="text-xs font-mono font-bold text-[#f3f4f6] uppercase">
                     {area.title}
                   </h4>
                 </div>
+
                 <p className="text-xs font-mono text-[#9ca3af] leading-relaxed">
                   {area.desc}
                 </p>

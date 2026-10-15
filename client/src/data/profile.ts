@@ -7,7 +7,7 @@ export const profileData: Profile = {
   headline:
     "Engineering intelligent systems, robust web architectures, and high-performance digital tools from the ground up.",
   location: "India",
-  email: "adityapatil.dev@gmail.com",
+  email: "adityapatil2843@gmail.com",
   status: "SYSTEM ONLINE",
   availability: "Available for high-impact engineering roles & projects",
   bio: [

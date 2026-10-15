@@ -10,6 +10,8 @@ export const metadata: Metadata = {
     "Explore software development, artificial intelligence, and full-stack projects engineered by Aditya Patil.",
 };
 
+export const revalidate = 60;
+
 export default async function ProjectsPage() {
   const projects = await getProjects();
 

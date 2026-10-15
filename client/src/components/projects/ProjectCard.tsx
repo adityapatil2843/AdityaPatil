@@ -1,6 +1,6 @@
 import React from "react";
 import { FaGithub } from "react-icons/fa6";
-import { ExternalLink, Cpu, Globe, Terminal, Database } from "lucide-react";
+import { ExternalLink, Cpu, Globe, Terminal, Database, Star, GitFork } from "lucide-react";
 import { Project } from "@/types/project";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -45,11 +45,25 @@ export function ProjectCard({ project }: ProjectCardProps) {
           </Badge>
         </div>
 
-        <div className="flex items-center gap-2 text-[11px] text-[#34d399]/70">
-          <span>[{project.date}]</span>
-          {project.featured && (
-            <span className="text-[#00ff66] font-bold">★ FEATURED</span>
+        <div className="flex items-center gap-2.5 text-[11px] text-[#34d399]/70">
+          {project.stars !== undefined && project.stars > 0 && (
+            <span className="flex items-center gap-1 text-[#fbbf24]">
+              <Star className="w-3 h-3 fill-current" />
+              <span>{project.stars}</span>
+            </span>
           )}
+          {project.forks !== undefined && project.forks > 0 && (
+            <span className="flex items-center gap-1 text-[#9ca3af]">
+              <GitFork className="w-3 h-3" />
+              <span>{project.forks}</span>
+            </span>
+          )}
+          <span>[{project.date}]</span>
+          {project.isPinned ? (
+            <span className="text-[#00ff66] font-bold">📌 PINNED</span>
+          ) : project.featured ? (
+            <span className="text-[#00ff66] font-bold">★ FEATURED</span>
+          ) : null}
         </div>
       </div>
 
@@ -83,7 +97,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       {/* Tech Stack Badges */}
       <div className="mt-auto pt-4 border-t border-[#14231b]">
         <div className="flex flex-wrap gap-1.5 mb-4">
-          {project.technologies.map((tech) => (
+          {(project.technologies || []).map((tech) => (
             <span
               key={tech}
               className="text-[11px] font-mono px-2 py-0.5 bg-[#121c17] text-[#34d399] border border-[#1d3c2e]"

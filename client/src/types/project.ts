@@ -14,4 +14,8 @@ export interface Project {
   featured: boolean;
   status: "COMPLETED" | "ACTIVE" | "PROTOTYPE";
   date: string;
+  stars?: number;
+  forks?: number;
+  isPinned?: boolean;
 }
+

@@ -8,6 +8,9 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   size?: "sm" | "md" | "lg";
   href?: string;
   external?: boolean;
+  download?: boolean | string;
+  target?: string;
+  rel?: string;
   className?: string;
   icon?: React.ReactNode;
 }
@@ -18,6 +21,9 @@ export function Button({
   size = "md",
   href,
   external,
+  download,
+  target,
+  rel,
   className,
   icon,
   ...props
@@ -52,12 +58,13 @@ export function Button({
   );
 
   if (href) {
-    if (external) {
+    if (external || download) {
       return (
         <a
           href={href}
-          target="_blank"
-          rel="noopener noreferrer"
+          download={download}
+          target={target || (external ? "_blank" : undefined)}
+          rel={rel || (external ? "noopener noreferrer" : undefined)}
           className={combinedClassName}
         >
           {icon && <span className="shrink-0">{icon}</span>}
