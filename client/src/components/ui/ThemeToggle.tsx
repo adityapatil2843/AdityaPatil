@@ -2,39 +2,45 @@
 
 import React from "react";
 import { useTheme } from "next-themes";
-import { Sun, Moon, Terminal } from "lucide-react";
+import { Sun, Moon } from "lucide-react";
 import { useMounted } from "@/hooks/useMounted";
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const mounted = useMounted();
 
   if (!mounted) {
     return (
-      <div className="w-8 h-8 border border-[#1d3c2e] bg-[#0c1410] flex items-center justify-center text-[#34d399]" />
+      <div
+        aria-hidden="true"
+        className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono uppercase border border-[var(--border-color)] bg-[var(--bg-secondary)] opacity-60 w-[38px] md:w-[105px] h-[28px]"
+      />
     );
   }
 
+  const isDark = resolvedTheme === "dark";
+
   const toggleTheme = () => {
-    setTheme(theme === "light" ? "dark" : "light");
+    setTheme(isDark ? "light" : "dark");
   };
 
   return (
     <button
+      type="button"
       onClick={toggleTheme}
-      aria-label="Toggle retro phosphor / CRT paper mode"
-      title={theme === "light" ? "Switch to CRT Dark Phosphor" : "Switch to Paper Light Terminal"}
-      className="inline-flex items-center gap-1.5 px-2 py-1 text-xs font-mono uppercase border border-[#1d3c2e] hover:border-[#00ff66] bg-[#0c1410] text-[#34d399] hover:text-[#00ff66] transition-colors cursor-pointer select-none"
+      aria-label={isDark ? "Switch to paper light terminal mode" : "Switch to CRT dark phosphor mode"}
+      title={isDark ? "Switch to Paper Light Terminal" : "Switch to CRT Dark Phosphor"}
+      className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono uppercase border border-[var(--border-color)] hover:border-[var(--accent-green)] bg-[var(--bg-secondary)] hover:bg-[var(--bg-panel)] text-[var(--text-secondary)] hover:text-[var(--accent-green)] transition-colors cursor-pointer select-none"
     >
-      {theme === "light" ? (
-        <>
-          <Moon className="w-3.5 h-3.5 text-[#f59e0b]" />
-          <span className="hidden md:inline">CRT_DARK</span>
-        </>
-      ) : (
+      {isDark ? (
         <>
           <Sun className="w-3.5 h-3.5 text-[#00ff66]" />
           <span className="hidden md:inline">CRT_LIGHT</span>
+        </>
+      ) : (
+        <>
+          <Moon className="w-3.5 h-3.5 text-[#b45309]" />
+          <span className="hidden md:inline">CRT_DARK</span>
         </>
       )}
     </button>

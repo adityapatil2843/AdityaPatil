@@ -1,46 +1,90 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --color-card: var(--bg-panel);
+  --color-card-foreground: var(--text-primary);
+  --color-popover: var(--bg-panel);
+  --color-popover-foreground: var(--text-primary);
+  --color-primary: var(--accent-green);
+  --color-primary-foreground: var(--primary-contrast);
+  --color-secondary: var(--bg-secondary);
+  --color-secondary-foreground: var(--text-secondary);
+  --color-muted: var(--bg-tertiary);
+  --color-muted-foreground: var(--text-muted);
+  --color-accent: var(--bg-secondary);
+  --color-accent-foreground: var(--accent-green);
+  --color-border: var(--border-color);
+  --color-input: var(--border-color);
+  --color-ring: var(--accent-green);
+
+  /* Retro CRT / Terminal Design Tokens */
+  --color-terminal-bg: var(--bg-primary);
+  --color-terminal-panel: var(--bg-panel);
+  --color-terminal-header: var(--terminal-header);
+  --color-terminal-border: var(--border-color);
+  --color-terminal-border-bright: var(--border-bright);
+  --color-terminal-text: var(--text-primary);
+  --color-terminal-text-dim: var(--text-dim);
+  --color-terminal-text-muted: var(--text-muted);
+  --color-terminal-accent: var(--accent-green);
+}
+
 @layer base {
-  :root {
-    --bg-primary: #080c0a;
-    --bg-secondary: #0d1410;
-    --bg-tertiary: #131f19;
-    --bg-panel: #0f1814;
-    --bg-card: #0c1310;
+  /* LIGHT THEME (Engineering Blueprint / Crisp Technical Paper) */
+  :root,
+  .light {
+    --bg-primary: #f6f8f6;
+    --bg-secondary: #ebf1ec;
+    --bg-tertiary: #dfebd1;
+    --bg-panel: #ffffff;
+    --bg-card: #ffffff;
+    --terminal-header: #edf3ef;
+    --border-color: #cbdad0;
+    --border-bright: #527963;
+    --border-subtle: #e2ece5;
+    --text-primary: #0b1510;
+    --text-secondary: #1e3527;
+    --text-muted: #436351;
+    --text-dim: #5c7e6c;
+    --primary-contrast: #ffffff;
+    --accent-green: #047857;
+    --accent-emerald: #059669;
+    --accent-cyan: #0284c7;
+    --accent-amber: #b45309;
+    --accent-glow: rgba(4, 120, 87, 0.12);
+    --crt-line: rgba(11, 21, 16, 0.02);
+    --grid-line: rgba(11, 21, 16, 0.045);
+    --shadow-terminal: 0 4px 16px -2px rgba(15, 28, 20, 0.08), 0 1px 3px rgba(15, 28, 20, 0.05);
+  }
+
+  /* DARK THEME (CRT Phosphor Green & Deep Terminal Noir) */
+  .dark {
+    --bg-primary: #070b09;
+    --bg-secondary: #0d1511;
+    --bg-tertiary: #121e18;
+    --bg-panel: #0b130f;
+    --bg-card: #0b130f;
+    --terminal-header: #101c15;
     --border-color: #1a2f24;
     --border-bright: #2d5a45;
-    --text-primary: #d1fae5;
+    --border-subtle: #13221b;
+    --text-primary: #e6faf0;
     --text-secondary: #a7f3d0;
     --text-muted: #6ee7b7;
     --text-dim: #34d399;
+    --primary-contrast: #050807;
     --accent-green: #00ff66;
     --accent-emerald: #10b981;
-    --accent-cyan: #06b6d4;
-    --accent-amber: #f59e0b;
-    --accent-glow: rgba(0, 255, 102, 0.15);
+    --accent-cyan: #22d3ee;
+    --accent-amber: #fbbf24;
+    --accent-glow: rgba(0, 255, 102, 0.18);
     --crt-line: rgba(0, 255, 102, 0.03);
     --grid-line: rgba(0, 255, 102, 0.04);
-  }
-
-  .light {
-    --bg-primary: #f4f6f4;
-    --bg-secondary: #e8ede9;
-    --bg-tertiary: #dde5df;
-    --bg-panel: #ffffff;
-    --bg-card: #ffffff;
-    --border-color: #cbd5e1;
-    --border-bright: #64748b;
-    --text-primary: #0f172a;
-    --text-secondary: #334155;
-    --text-muted: #475569;
-    --text-dim: #64748b;
-    --accent-green: #059669;
-    --accent-emerald: #047857;
-    --accent-cyan: #0284c7;
-    --accent-amber: #d97706;
-    --accent-glow: rgba(5, 150, 105, 0.08);
-    --crt-line: rgba(0, 0, 0, 0.015);
-    --grid-line: rgba(0, 0, 0, 0.04);
+    --shadow-terminal: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 4px 20px rgba(0, 0, 0, 0.6);
   }
 }
 
@@ -52,7 +96,7 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Retro Matrix/Grid Background */
+/* Retro Matrix / Grid Background */
 .retro-grid {
   background-size: 32px 32px;
   background-image: 
@@ -64,19 +108,19 @@ body {
 .scanlines {
   background: linear-gradient(
     to bottom,
-    rgba(255,255,255,0),
-    rgba(255,255,255,0) 50%,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0) 50%,
     var(--crt-line) 50%,
     var(--crt-line)
   );
   background-size: 100% 4px;
 }
 
-/* 90s Pixel/Terminal Border */
+/* Retro Terminal Window / Surface */
 .terminal-box {
   border: 1px solid var(--border-color);
   background-color: var(--bg-panel);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 2px 8px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--shadow-terminal);
 }
 
 .terminal-box-hover {
@@ -85,7 +129,7 @@ body {
 
 .terminal-box-hover:hover {
   border-color: var(--accent-green);
-  box-shadow: 0 0 12px var(--accent-glow), inset 0 0 4px var(--accent-glow);
+  box-shadow: 0 0 14px var(--accent-glow);
 }
 
 /* Blinking Terminal Cursor */
@@ -118,7 +162,7 @@ body {
   background: var(--accent-green);
 }
 
-/* Focus styles for accessibility */
+/* Focus styles for keyboard accessibility */
 *:focus-visible {
   outline: 2px solid var(--accent-green);
   outline-offset: 2px;

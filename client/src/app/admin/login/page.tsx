@@ -21,29 +21,28 @@ function AdminLoginForm() {
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isCheckingAuth, setIsCheckingAuth] = useState(true);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  // Check if there are error parameters in the URL (e.g. from OAuth redirect)
-  useEffect(() => {
-    const errorParam = searchParams.get("error");
-    if (errorParam) {
-      switch (errorParam) {
-        case "unauthorized_admin_account":
-          setErrorMessage("Access Denied: This OAuth account does not have Admin authorization.");
-          break;
-        case "oauth_denied":
-          setErrorMessage("OAuth authentication was cancelled or denied.");
-          break;
-        case "oauth_callback_failed":
-          setErrorMessage("OAuth verification failed. Please try again or use password.");
-          break;
-        case "oauth_init_failed":
-          setErrorMessage("Failed to initiate OAuth provider. Check server configuration.");
-          break;
-        default:
-          setErrorMessage("Authentication failed. Please verify credentials.");
-      }
+  const getInitialOAuthError = (param: string | null): string | null => {
+    if (!param) return null;
+    switch (param) {
+      case "unauthorized_admin_account":
+        return "Access Denied: This OAuth account does not have Admin authorization.";
+      case "oauth_denied":
+        return "OAuth authentication was cancelled or denied.";
+      case "oauth_callback_failed":
+        return "OAuth verification failed. Please try again or use password.";
+      case "oauth_init_failed":
+        return "Failed to initiate OAuth provider. Check server configuration.";
+      default:
+        return "Authentication failed. Please verify credentials.";
     }
+  };
+
+  const [errorMessage, setErrorMessage] = useState<string | null>(() =>
+    getInitialOAuthError(searchParams.get("error"))
+  );
+
+  // Check if user is already authenticated
+  useEffect(() => {
 
     // Check if user is already authenticated
     const verifyExistingAuth = async () => {
@@ -100,7 +99,7 @@ function AdminLoginForm() {
   if (isCheckingAuth) {
     return (
       <div className="min-h-[80vh] flex flex-col items-center justify-center p-4">
-        <div className="flex items-center gap-3 text-sm font-mono text-[#00ff66]">
+        <div className="flex items-center gap-3 text-sm font-mono text-[var(--accent-green)]">
           <Loader2 className="w-5 h-5 animate-spin" />
           <span>INITIALIZING SECURITY PROTOCOLS...</span>
         </div>
@@ -113,14 +112,14 @@ function AdminLoginForm() {
       {/* Background Ambience */}
       <div className="w-full max-w-md">
         <div className="mb-6 text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#121c17] border border-[#1d3c2e] text-xs font-mono text-[#00ff66] mb-3">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#00ff66]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[var(--bg-secondary)] border border-[var(--border-color)] text-xs font-mono text-[var(--accent-green)] mb-3">
+            <ShieldCheck className="w-3.5 h-3.5 text-[var(--accent-green)]" />
             <span>AUTHENTICATED ACCESS ONLY</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-mono font-bold tracking-wider text-[#d1fae5] uppercase">
+          <h1 className="text-xl sm:text-2xl font-mono font-bold tracking-wider text-[var(--text-primary)] uppercase">
             ADMIN CONSOLE LOGIN
           </h1>
-          <p className="text-xs font-mono text-[#6ee7b7] mt-1">
+          <p className="text-xs font-mono text-[var(--text-muted)] mt-1">
             RESTRICTED SYSTEM ACCESS // AUTHORIZED PERSONNEL ONLY
           </p>
         </div>
@@ -128,13 +127,13 @@ function AdminLoginForm() {
         <TerminalWindow
           title="AUTH_SERVICE.SYS"
           statusText={isLoading ? "AUTHENTICATING" : "STANDBY"}
-          className="border-[#1d3c2e] shadow-2xl"
+          className="border-[var(--border-color)] shadow-2xl"
         >
           {errorMessage && (
-            <div className="mb-5 p-3 bg-red-950/40 border border-red-800/80 text-red-300 text-xs font-mono flex items-start gap-2.5">
-              <ShieldAlert className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+            <div className="mb-5 p-3 bg-red-50 text-red-900 border border-red-300 dark:bg-red-950/40 dark:border-red-800/80 dark:text-red-300 text-xs font-mono flex items-start gap-2.5">
+              <ShieldAlert className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
               <div>
-                <div className="font-bold text-red-200">ACCESS REJECTED</div>
+                <div className="font-bold text-red-700 dark:text-red-200">ACCESS REJECTED</div>
                 <div>{errorMessage}</div>
               </div>
             </div>
@@ -142,11 +141,11 @@ function AdminLoginForm() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-mono font-medium text-[#a7f3d0] mb-1.5">
+              <label className="block text-xs font-mono font-medium text-[var(--text-secondary)] mb-1.5">
                 ADMIN IDENTIFIER (EMAIL)
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#6ee7b7]">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[var(--text-muted)]">
                   <Mail className="w-4 h-4" />
                 </div>
                 <input
@@ -156,17 +155,17 @@ function AdminLoginForm() {
                   placeholder="admin@example.com"
                   required
                   disabled={isLoading}
-                  className="w-full pl-9 pr-3 py-2.5 bg-[#0d1410] border border-[#1a2f24] focus:border-[#00ff66] focus:bg-[#121c17] text-xs font-mono text-[#d1fae5] placeholder:text-[#34d399]/40 outline-none transition-all disabled:opacity-50"
+                  className="w-full pl-9 pr-3 py-2.5 bg-[var(--bg-secondary)] border border-[var(--border-color)] focus:border-[var(--accent-green)] focus:bg-[var(--bg-panel)] text-xs font-mono text-[var(--text-primary)] placeholder:text-[var(--text-dim)]/50 outline-none transition-all disabled:opacity-50"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-mono font-medium text-[#a7f3d0] mb-1.5">
+              <label className="block text-xs font-mono font-medium text-[var(--text-secondary)] mb-1.5">
                 ENCRYPTED PASSPHRASE
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#6ee7b7]">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[var(--text-muted)]">
                   <Lock className="w-4 h-4" />
                 </div>
                 <input
@@ -176,7 +175,7 @@ function AdminLoginForm() {
                   placeholder="••••••••••••"
                   required
                   disabled={isLoading}
-                  className="w-full pl-9 pr-3 py-2.5 bg-[#0d1410] border border-[#1a2f24] focus:border-[#00ff66] focus:bg-[#121c17] text-xs font-mono text-[#d1fae5] placeholder:text-[#34d399]/40 outline-none transition-all disabled:opacity-50"
+                  className="w-full pl-9 pr-3 py-2.5 bg-[var(--bg-secondary)] border border-[var(--border-color)] focus:border-[var(--accent-green)] focus:bg-[var(--bg-panel)] text-xs font-mono text-[var(--text-primary)] placeholder:text-[var(--text-dim)]/50 outline-none transition-all disabled:opacity-50"
                 />
               </div>
             </div>
@@ -202,9 +201,9 @@ function AdminLoginForm() {
           {/* Divider */}
           <div className="my-5 relative flex items-center justify-center">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-[#1a2f24]" />
+              <div className="w-full border-t border-[var(--border-color)]" />
             </div>
-            <div className="relative bg-[#090d0b] px-3 text-[11px] font-mono text-[#6ee7b7]">
+            <div className="relative bg-[var(--bg-panel)] px-3 text-[11px] font-mono text-[var(--text-muted)]">
               OR AUTHENTICATE VIA SSO
             </div>
           </div>
@@ -215,9 +214,9 @@ function AdminLoginForm() {
               type="button"
               onClick={handleGoogleLogin}
               disabled={isLoading}
-              className="flex items-center justify-center gap-2 px-3 py-2 bg-[#121c17] hover:bg-[#1a2f24] border border-[#1a2f24] hover:border-[#00ff66] text-xs font-mono text-[#d1fae5] hover:text-[#00ff66] transition-all cursor-pointer disabled:opacity-50"
+              className="flex items-center justify-center gap-2 px-3 py-2 bg-[var(--bg-secondary)] hover:bg-[var(--bg-panel)] border border-[var(--border-color)] hover:border-[var(--accent-green)] text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--accent-green)] transition-all cursor-pointer disabled:opacity-50"
             >
-              <FaGoogle className="w-3.5 h-3.5 text-red-400" />
+              <FaGoogle className="w-3.5 h-3.5 text-red-500" />
               <span>GOOGLE SSO</span>
             </button>
 
@@ -225,16 +224,16 @@ function AdminLoginForm() {
               type="button"
               onClick={handleGitHubLogin}
               disabled={isLoading}
-              className="flex items-center justify-center gap-2 px-3 py-2 bg-[#121c17] hover:bg-[#1a2f24] border border-[#1a2f24] hover:border-[#00ff66] text-xs font-mono text-[#d1fae5] hover:text-[#00ff66] transition-all cursor-pointer disabled:opacity-50"
+              className="flex items-center justify-center gap-2 px-3 py-2 bg-[var(--bg-secondary)] hover:bg-[var(--bg-panel)] border border-[var(--border-color)] hover:border-[var(--accent-green)] text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--accent-green)] transition-all cursor-pointer disabled:opacity-50"
             >
-              <FaGithub className="w-3.5 h-3.5 text-slate-200" />
+              <FaGithub className="w-3.5 h-3.5 text-[var(--text-primary)]" />
               <span>GITHUB SSO</span>
             </button>
           </div>
 
           {/* Security Notice */}
-          <div className="mt-5 pt-4 border-t border-[#1a2f24] text-center">
-            <p className="text-[10px] font-mono text-[#34d399]/60 leading-relaxed">
+          <div className="mt-5 pt-4 border-t border-[var(--border-color)] text-center">
+            <p className="text-[10px] font-mono text-[var(--text-muted)] leading-relaxed">
               [TLS 1.3 / HTTPONLY ENCRYPTED COOKIE SESSION]
               <br />
               All login attempts are logged and monitored.
@@ -251,7 +250,7 @@ export default function AdminLoginPage() {
     <Suspense
       fallback={
         <div className="min-h-[80vh] flex flex-col items-center justify-center p-4">
-          <div className="flex items-center gap-3 text-sm font-mono text-[#00ff66]">
+          <div className="flex items-center gap-3 text-sm font-mono text-[var(--accent-green)]">
             <Loader2 className="w-5 h-5 animate-spin" />
             <span>LOADING ADMIN LOGIN...</span>
           </div>

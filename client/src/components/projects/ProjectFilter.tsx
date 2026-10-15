@@ -24,11 +24,11 @@ export function ProjectFilter({
   counts,
 }: ProjectFilterProps) {
   return (
-    <div className="flex flex-wrap gap-2 items-center mb-8 pb-4 border-b border-[#14231b]">
-      <span className="text-xs font-mono text-[#34d399]/70 uppercase mr-2">
+    <div className="flex flex-wrap gap-2 items-center mb-8 pb-4 border-b border-[var(--border-color)]">
+      <span className="text-xs font-mono text-[var(--text-muted)] uppercase mr-2 font-bold">
         FILTER:
       </span>
-      {CATEGORIES.map((cat) => {
+      {CATEGORIES.filter((cat) => cat.value === "ALL" || (counts[cat.value] && counts[cat.value] > 0)).map((cat) => {
         const isSelected = currentCategory === cat.value;
         const count =
           cat.value === "ALL"
@@ -38,15 +38,16 @@ export function ProjectFilter({
         return (
           <button
             key={cat.value}
+            type="button"
             onClick={() => onSelectCategory(cat.value)}
             className={cn(
               "text-xs font-mono px-3 py-1.5 border transition-all cursor-pointer select-none",
               isSelected
-                ? "bg-[#13221b] text-[#00ff66] border-[#00ff66] shadow-[0_0_8px_rgba(0,255,102,0.2)] font-semibold"
-                : "bg-[#090d0b] text-[#9ca3af] border-[#1d3c2e] hover:border-[#34d399] hover:text-[#e5e7eb]"
+                ? "bg-[var(--bg-secondary)] text-[var(--accent-green)] border-[var(--accent-green)] shadow-xs font-semibold"
+                : "bg-[var(--bg-panel)] text-[var(--text-muted)] border-[var(--border-color)] hover:border-[var(--accent-green)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-secondary)]"
             )}
           >
-            {cat.label} <span className="opacity-60 text-[10px]">({count})</span>
+            {cat.label} <span className="opacity-70 text-[10px]">({count})</span>
           </button>
         );
       })}

@@ -28,17 +28,17 @@ export default async function AboutPage() {
   const focusAreas = [
     {
       title: "AI & Machine Learning",
-      icon: <Cpu className="w-4 h-4 text-[#00ff66]" />,
+      icon: <Cpu className="w-4 h-4 text-[var(--accent-green)]" />,
       desc: "Building retrieval-augmented generation pipelines, fine-tuning embedding models, and orchestrating autonomous agent workflows.",
     },
     {
       title: "Full-Stack Web Systems",
-      icon: <Code2 className="w-4 h-4 text-[#22d3ee]" />,
+      icon: <Code2 className="w-4 h-4 text-sky-600 dark:text-[#22d3ee]" />,
       desc: "Architecting high-throughput React/Next.js frontends and resilient Node.js / Express microservices with strict TypeScript typing.",
     },
     {
       title: "Performance & Reliability",
-      icon: <Rocket className="w-4 h-4 text-[#fbbf24]" />,
+      icon: <Rocket className="w-4 h-4 text-amber-600 dark:text-[#fbbf24]" />,
       desc: "Optimizing database queries, caching strategies with Redis, containerizing with Docker, and enforcing zero-bloat principles.",
     },
   ];
@@ -55,17 +55,17 @@ export default async function AboutPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
           {/* Main Biography Content */}
-          <div className="lg:col-span-7 space-y-6 font-mono text-sm sm:text-base text-[#9ca3af] leading-relaxed">
+          <div className="lg:col-span-7 space-y-6 font-mono text-sm sm:text-base leading-relaxed">
             {profile.bio.map((paragraph, index) => (
               <div
                 key={index}
-                className="p-4 sm:p-5 bg-[#0c1410] border border-[#1d3c2e]"
+                className="p-4 sm:p-5 bg-[var(--bg-panel)] border border-[var(--border-color)]"
               >
-                <div className="text-xs text-[#00ff66] mb-2 font-bold">
+                <div className="text-xs text-[var(--accent-green)] mb-2 font-bold">
                   {`// SECTION_0${index + 1}`}
                 </div>
 
-                <p className="text-[#a7f3d0]">{paragraph}</p>
+                <p className="text-[var(--text-secondary)]">{paragraph}</p>
               </div>
             ))}
 
@@ -108,7 +108,6 @@ export default async function AboutPage() {
                 enableTilt
                 intro
                 showUserInfo
-                theme="dark"
               />
             </div>
 
@@ -118,36 +117,36 @@ export default async function AboutPage() {
               statusText="ACTIVE"
               bodyClassName="space-y-3 font-mono text-xs"
             >
-              <div className="flex items-center justify-between pb-2 border-b border-[#14231b]">
-                <span className="text-[#34d399]/70">NAME:</span>
-                <span className="text-[#f3f4f6] font-bold">
+              <div className="flex items-center justify-between pb-2 border-b border-[var(--border-color)]">
+                <span className="text-[var(--text-muted)] font-medium">NAME:</span>
+                <span className="text-[var(--text-primary)] font-bold">
                   {profile.name}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between pb-2 border-b border-[#14231b]">
-                <span className="text-[#34d399]/70">ROLE:</span>
-                <span className="text-[#00ff66] font-semibold">
+              <div className="flex items-center justify-between pb-2 border-b border-[var(--border-color)]">
+                <span className="text-[var(--text-muted)] font-medium">ROLE:</span>
+                <span className="text-[var(--accent-green)] font-semibold">
                   {profile.role}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between pb-2 border-b border-[#14231b]">
-                <span className="text-[#34d399]/70">LOCATION:</span>
-                <span className="text-[#d1fae5]">
+              <div className="flex items-center justify-between pb-2 border-b border-[var(--border-color)]">
+                <span className="text-[var(--text-muted)] font-medium">LOCATION:</span>
+                <span className="text-[var(--text-secondary)]">
                   {profile.location}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between pb-2 border-b border-[#14231b]">
-                <span className="text-[#34d399]/70">STATUS:</span>
-                <span className="text-[#00ff66]">
+              <div className="flex items-center justify-between pb-2 border-b border-[var(--border-color)]">
+                <span className="text-[var(--text-muted)] font-medium">STATUS:</span>
+                <span className="text-[var(--accent-green)] font-semibold">
                   {profile.status}
                 </span>
               </div>
 
               <div className="pt-2">
-                <span className="text-[#34d399]/70 block mb-2">
+                <span className="text-[var(--text-muted)] block mb-2 font-medium">
                   NETWORK_NODES:
                 </span>
 
@@ -156,19 +155,19 @@ export default async function AboutPage() {
             </TerminalWindow>
 
             {/* Engineering Philosophy */}
-            <div className="terminal-box bg-[#0c1410] p-5 border border-[#1d3c2e]">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#00ff66] uppercase mb-4 pb-2 border-b border-[#14231b]">
-                <Terminal className="w-4 h-4 text-[#34d399]" />
+            <div className="terminal-box p-5 border border-[var(--border-color)]">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold text-[var(--accent-green)] uppercase mb-4 pb-2 border-b border-[var(--border-color)]">
+                <Terminal className="w-4 h-4 text-[var(--accent-green)]" />
                 <span>ENGINEERING PHILOSOPHY</span>
               </div>
 
-              <ul className="space-y-3 font-mono text-xs text-[#a7f3d0]">
+              <ul className="space-y-3 font-mono text-xs text-[var(--text-secondary)]">
                 {profile.philosophy.map((item, idx) => (
                   <li
                     key={idx}
                     className="flex items-start gap-2.5"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[#00ff66] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[var(--accent-green)] shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -178,9 +177,9 @@ export default async function AboutPage() {
         </div>
 
         {/* Technical Focus Areas */}
-        <div className="pt-8 border-t border-[#14231b]">
-          <h3 className="text-sm font-mono font-bold tracking-wider text-[#d1fae5] uppercase mb-6 flex items-center gap-2">
-            <span className="text-[#00ff66]">{">"}</span>
+        <div className="pt-8 border-t border-[var(--border-color)]">
+          <h3 className="text-sm font-mono font-bold tracking-wider text-[var(--text-primary)] uppercase mb-6 flex items-center gap-2">
+            <span className="text-[var(--accent-green)]">{">"}</span>
             <span>CORE_SPECIALIZATIONS</span>
           </h3>
 
@@ -188,17 +187,17 @@ export default async function AboutPage() {
             {focusAreas.map((area, idx) => (
               <div
                 key={idx}
-                className="terminal-box bg-[#0c1410] p-5 border border-[#1d3c2e] space-y-2"
+                className="terminal-box p-5 border border-[var(--border-color)] space-y-2"
               >
                 <div className="flex items-center gap-2">
                   {area.icon}
 
-                  <h4 className="text-xs font-mono font-bold text-[#f3f4f6] uppercase">
+                  <h4 className="text-xs font-mono font-bold text-[var(--text-primary)] uppercase">
                     {area.title}
                   </h4>
                 </div>
 
-                <p className="text-xs font-mono text-[#9ca3af] leading-relaxed">
+                <p className="text-xs font-mono text-[var(--text-muted)] leading-relaxed">
                   {area.desc}
                 </p>
               </div>

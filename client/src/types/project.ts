@@ -8,7 +8,7 @@ export interface Project {
   category: "AI" | "WEB" | "SYSTEMS" | "DATA";
   technologies: string[];
   features: string[];
-  image: string;
+  image?: string;
   githubUrl?: string;
   liveUrl?: string;
   featured: boolean;

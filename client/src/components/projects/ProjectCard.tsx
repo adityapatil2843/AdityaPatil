@@ -13,20 +13,20 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const getCategoryIcon = (category: string) => {
     switch (category) {
       case "AI":
-        return <Cpu className="w-3.5 h-3.5 text-[#00ff66]" />;
+        return <Cpu className="w-3.5 h-3.5 text-[var(--accent-green)]" />;
       case "WEB":
-        return <Globe className="w-3.5 h-3.5 text-[#22d3ee]" />;
+        return <Globe className="w-3.5 h-3.5 text-sky-600 dark:text-[#22d3ee]" />;
       case "DATA":
-        return <Database className="w-3.5 h-3.5 text-[#fbbf24]" />;
+        return <Database className="w-3.5 h-3.5 text-amber-600 dark:text-[#fbbf24]" />;
       default:
-        return <Terminal className="w-3.5 h-3.5 text-[#a7f3d0]" />;
+        return <Terminal className="w-3.5 h-3.5 text-emerald-700 dark:text-[#a7f3d0]" />;
     }
   };
 
   return (
-    <div className="terminal-box terminal-box-hover flex flex-col h-full bg-[#0c1410] border border-[#1d3c2e] p-5 sm:p-6 transition-all duration-200 group">
+    <div className="terminal-box terminal-box-hover flex flex-col h-full border border-[var(--border-color)] p-5 sm:p-6 transition-all duration-200 group">
       {/* Top Meta Bar */}
-      <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-[#14231b] text-xs font-mono">
+      <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-[var(--border-color)] text-xs font-mono">
         <div className="flex items-center gap-2">
           {getCategoryIcon(project.category)}
           <Badge
@@ -45,49 +45,49 @@ export function ProjectCard({ project }: ProjectCardProps) {
           </Badge>
         </div>
 
-        <div className="flex items-center gap-2.5 text-[11px] text-[#34d399]/70">
+        <div className="flex items-center gap-2.5 text-[11px] text-[var(--text-muted)]">
           {project.stars !== undefined && project.stars > 0 && (
-            <span className="flex items-center gap-1 text-[#fbbf24]">
+            <span className="flex items-center gap-1 text-amber-500">
               <Star className="w-3 h-3 fill-current" />
               <span>{project.stars}</span>
             </span>
           )}
           {project.forks !== undefined && project.forks > 0 && (
-            <span className="flex items-center gap-1 text-[#9ca3af]">
+            <span className="flex items-center gap-1 text-[var(--text-muted)]">
               <GitFork className="w-3 h-3" />
               <span>{project.forks}</span>
             </span>
           )}
           <span>[{project.date}]</span>
           {project.isPinned ? (
-            <span className="text-[#00ff66] font-bold">📌 PINNED</span>
+            <span className="text-[var(--accent-green)] font-bold">📌 PINNED</span>
           ) : project.featured ? (
-            <span className="text-[#00ff66] font-bold">★ FEATURED</span>
+            <span className="text-[var(--accent-green)] font-bold">★ FEATURED</span>
           ) : null}
         </div>
       </div>
 
       {/* Project Title & Tagline */}
       <div className="mb-3">
-        <h3 className="text-lg sm:text-xl font-mono font-bold text-[#f3f4f6] group-hover:text-[#00ff66] transition-colors">
+        <h3 className="text-lg sm:text-xl font-mono font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-green)] transition-colors">
           {project.title}
         </h3>
-        <p className="text-xs text-[#00ff66]/90 font-mono mt-0.5">
+        <p className="text-xs text-[var(--accent-green)] font-mono mt-0.5">
           {project.tagline}
         </p>
       </div>
 
       {/* Description */}
-      <p className="text-xs sm:text-sm text-[#9ca3af] font-mono leading-relaxed mb-4 line-clamp-3">
+      <p className="text-xs sm:text-sm text-[var(--text-muted)] font-mono leading-relaxed mb-4 line-clamp-3">
         {project.description}
       </p>
 
       {/* Key Highlights / Features */}
       {project.features && project.features.length > 0 && (
-        <ul className="mb-5 space-y-1.5 text-xs font-mono text-[#6ee7b7]/80">
+        <ul className="mb-5 space-y-1.5 text-xs font-mono text-[var(--text-secondary)]">
           {project.features.slice(0, 2).map((feat, idx) => (
             <li key={idx} className="flex items-start gap-1.5">
-              <span className="text-[#00ff66] mt-0.5">{`>`}</span>
+              <span className="text-[var(--accent-green)] mt-0.5 font-bold">{`>`}</span>
               <span className="line-clamp-1">{feat}</span>
             </li>
           ))}
@@ -95,12 +95,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
       )}
 
       {/* Tech Stack Badges */}
-      <div className="mt-auto pt-4 border-t border-[#14231b]">
+      <div className="mt-auto pt-4 border-t border-[var(--border-color)]">
         <div className="flex flex-wrap gap-1.5 mb-4">
           {(project.technologies || []).map((tech) => (
             <span
               key={tech}
-              className="text-[11px] font-mono px-2 py-0.5 bg-[#121c17] text-[#34d399] border border-[#1d3c2e]"
+              className="text-[11px] font-mono px-2 py-0.5 bg-[var(--bg-secondary)] text-[var(--text-secondary)] border border-[var(--border-color)]"
             >
               {tech}
             </span>

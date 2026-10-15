@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { getExperience, getEducation } from "@/services/portfolioService";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { TimelineItem } from "@/components/experience/TimelineItem";
+import { ExperienceTimeline } from "@/components/experience/ExperienceTimeline";
 import { EducationItem } from "@/components/experience/EducationItem";
 
 export const metadata: Metadata = {
@@ -27,15 +27,11 @@ export default async function ExperiencePage() {
             subtitle="Engineering roles, technical responsibilities, and system architectures delivered."
           />
 
-          <div className="max-w-4xl">
-            {experiences.map((exp) => (
-              <TimelineItem key={exp.id} item={exp} />
-            ))}
-          </div>
+          <ExperienceTimeline items={experiences} />
         </section>
 
         {/* Education Section */}
-        <section className="pt-8 border-t border-[#14231b]">
+        <section className="pt-8 border-t border-[var(--border-color)]">
           <SectionHeading
             number="04"
             tag="ACADEMIC BACKGROUND"

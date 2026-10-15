@@ -33,19 +33,19 @@ export function HeroContent({ profile }: HeroContentProps) {
       {/* Top Status & System Prompt */}
       <div className="flex flex-wrap items-center gap-2">
         <Badge variant="active" size="md">
-          <span className="w-1.5 h-1.5 bg-[#00ff66] animate-pulse mr-1" />
+          <span className="w-1.5 h-1.5 bg-emerald-600 dark:bg-[#00ff66] animate-pulse mr-1" />
           {profile.status}
         </Badge>
-        <span className="text-xs text-[#34d399]/80 hidden sm:inline">
-          // KERNEL: READY
+        <span className="text-xs text-[var(--text-muted)] hidden sm:inline">
+          {"//"} KERNEL: READY
         </span>
       </div>
 
       {/* Main Identity Heading */}
 
       <div className="space-y-2">
-        <p className="text-xs sm:text-sm text-[#00ff66] tracking-widest uppercase flex items-center gap-1.5">
-          <Terminal className="w-4 h-4 text-[#34d399]" />
+        <p className="text-xs sm:text-sm text-[var(--accent-green)] tracking-widest uppercase flex items-center gap-1.5">
+          <Terminal className="w-4 h-4 text-[var(--accent-green)]" />
           <span>INITIALIZING PROFILE:</span>
         </p>
 
@@ -53,7 +53,7 @@ export function HeroContent({ profile }: HeroContentProps) {
           initial={{ opacity: 0, y: 25, filter: "blur(10px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 1, delay: 0.8 }}
-          className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#f3f4f6] uppercase"
+          className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[var(--text-primary)] uppercase"
         >
           {profile.name}
         </motion.h1>
@@ -62,14 +62,14 @@ export function HeroContent({ profile }: HeroContentProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.5, duration: 0.8 }}
-          className="text-base sm:text-xl font-bold text-[#34d399] tracking-wide"
+          className="text-base sm:text-xl font-bold text-[var(--accent-green)] tracking-wide"
         >
           {profile.role}
         </motion.div>
       </div>
 
       {/* Headline / Summary */}
-      <p className="text-sm sm:text-base text-[#9ca3af] leading-relaxed max-w-xl">
+      <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-xl">
         {profile.headline}
       </p>
 
@@ -90,9 +90,9 @@ export function HeroContent({ profile }: HeroContentProps) {
           external
           variant="outline"
           size="lg"
-          icon={<Download className="w-4 h-4 text-[#00ff66]" />}
+          icon={<Download className="w-4 h-4 text-[var(--accent-green)]" />}
         >
-          RESUME [PDF]
+          RESUME
         </Button>
 
         <Button
@@ -106,8 +106,8 @@ export function HeroContent({ profile }: HeroContentProps) {
       </div>
 
       {/* Live availability note */}
-      <div className="pt-2 text-xs text-[#6ee7b7]/80 flex items-center gap-2">
-        <Sparkles className="w-3.5 h-3.5 text-[#00ff66] shrink-0" />
+      <div className="pt-2 text-xs text-[var(--text-muted)] flex items-center gap-2">
+        <Sparkles className="w-3.5 h-3.5 text-[var(--accent-green)] shrink-0" />
         <span>{profile.availability}</span>
       </div>
     </div>

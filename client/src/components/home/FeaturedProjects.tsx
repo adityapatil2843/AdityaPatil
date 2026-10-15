@@ -12,14 +12,14 @@ interface FeaturedProjectsProps {
 
 export function FeaturedProjects({ projects }: FeaturedProjectsProps) {
   return (
-    <section className="py-12 sm:py-20 border-b border-[#14231b]">
+    <section className="py-12 sm:py-20 border-b border-[var(--border-color)]">
       <Container size="full">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <SectionHeading
             number="02"
             tag="FEATURED WORK"
-            title="SELECTED PROJECTS"
-            subtitle="Engineered software systems, AI pipelines, and high-performance digital products."
+            title="PINNED PROJECTS"
+            subtitle="Curated spotlight of pinned open-source repositories synchronized directly with GitHub."
             className="mb-0 sm:mb-0"
           />
 
@@ -30,11 +30,11 @@ export function FeaturedProjects({ projects }: FeaturedProjectsProps) {
             icon={<ArrowRight className="w-4 h-4" />}
             className="self-start sm:self-auto shrink-0"
           >
-            VIEW ALL ({projects.length}+)
+            VIEW ALL PINNED
           </Button>
         </div>
 
-        <ProjectGrid projects={projects.slice(0, 3)} />
+        <ProjectGrid projects={projects} />
       </Container>
     </section>
   );

@@ -40,3 +40,6 @@ export const experienceData: Experience[] = [
     technologies: ["React", "JavaScript", "Tailwind CSS", "Express.js", "MongoDB", "Git"],
   },
 ];
+
+export const experience: Experience[] = experienceData;
+export default experienceData;

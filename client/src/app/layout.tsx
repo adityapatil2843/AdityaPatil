@@ -57,12 +57,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning className={cn("font-sans", inter.variable)}>
-      <body className="min-h-screen flex flex-col bg-[#080c0a] text-[#d1fae5] antialiased selection:bg-[#00ff66] selection:text-[#050807]">
+      <body className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)] antialiased selection:bg-emerald-500 selection:text-white dark:selection:bg-[#00ff66] dark:selection:text-[#050807] transition-colors duration-200">
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
-          enableSystem={false}
-          disableTransitionOnChange
+          enableSystem
+          disableTransitionOnChange={false}
         >
           {/* Top HUD Telemetry Bar */}
           <SystemStatusBar />

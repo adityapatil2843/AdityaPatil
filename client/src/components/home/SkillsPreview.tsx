@@ -12,7 +12,7 @@ interface SkillsPreviewProps {
 
 export function SkillsPreview({ skills }: SkillsPreviewProps) {
   return (
-    <section className="py-12 sm:py-20 border-b border-[#14231b]">
+    <section className="py-12 sm:py-20 border-b border-[var(--border-color)]">
       <Container size="full">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <SectionHeading
@@ -30,7 +30,7 @@ export function SkillsPreview({ skills }: SkillsPreviewProps) {
             icon={<ArrowRight className="w-4 h-4" />}
             className="self-start sm:self-auto shrink-0"
           >
-            EXPLORE FULL MATRIX
+            EXPLORE
           </Button>
         </div>
 

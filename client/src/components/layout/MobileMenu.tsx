@@ -45,18 +45,18 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Navigation Menu"
-      className="fixed inset-0 z-50 bg-[#080d0a]/95 backdrop-blur-md flex flex-col p-6 font-mono text-[#d1fae5] animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 bg-[var(--bg-primary)]/98 backdrop-blur-md flex flex-col p-6 font-mono text-[var(--text-primary)] animate-in fade-in duration-200"
     >
       {/* Menu Header */}
-      <div className="flex items-center justify-between border-b border-[#1d3c2e] pb-4 mb-6">
-        <div className="flex items-center gap-2 text-[#00ff66]">
+      <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-4 mb-6">
+        <div className="flex items-center gap-2 text-[var(--accent-green)]">
           <Terminal className="w-5 h-5" />
           <span className="text-sm font-bold tracking-wider">SYSTEM_MENU.EXE</span>
         </div>
         <button
           onClick={onClose}
           aria-label="Close navigation menu"
-          className="p-2 text-[#34d399] hover:text-[#00ff66] border border-[#1d3c2e] hover:border-[#00ff66] bg-[#0c1410]"
+          className="p-2 text-[var(--text-secondary)] hover:text-[var(--accent-green)] border border-[var(--border-color)] hover:border-[var(--accent-green)] bg-[var(--bg-secondary)] hover:bg-[var(--bg-panel)] cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
@@ -73,24 +73,24 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               onClick={onClose}
               className={`flex items-center justify-between p-3.5 border transition-all text-base ${
                 isActive
-                  ? "bg-[#13221b] text-[#00ff66] border-[#00ff66] shadow-[0_0_10px_rgba(0,255,102,0.15)]"
-                  : "border-[#1d3c2e] text-[#a7f3d0] hover:text-[#00ff66] hover:border-[#34d399] hover:bg-[#0f1914]"
+                  ? "bg-[var(--bg-secondary)] text-[var(--accent-green)] border-[var(--accent-green)] shadow-sm font-bold"
+                  : "border-[var(--border-color)] text-[var(--text-secondary)] hover:text-[var(--accent-green)] hover:border-[var(--accent-green)] hover:bg-[var(--bg-secondary)]"
               }`}
             >
               <div className="flex items-center gap-3">
-                <span className="text-xs text-[#34d399]/60 font-mono">0{idx + 1}.</span>
+                <span className="text-xs text-[var(--text-muted)] font-mono">0{idx + 1}.</span>
                 <span className="font-bold tracking-wider">{link.name}</span>
               </div>
-              <span className="text-xs text-[#00ff66]">{isActive ? "[ACTIVE]" : ">"}</span>
+              <span className="text-xs text-[var(--accent-green)]">{isActive ? "[ACTIVE]" : ">"}</span>
             </Link>
           );
         })}
       </nav>
 
       {/* Menu Footer */}
-      <div className="border-t border-[#1d3c2e] pt-4 mt-6 flex items-center justify-between">
+      <div className="border-t border-[var(--border-color)] pt-4 mt-6 flex items-center justify-between">
         <ThemeToggle />
-        <div className="text-[11px] text-[#34d399]/80 font-mono">
+        <div className="text-[11px] text-[var(--text-muted)] font-mono">
           STATUS: {SITE_CONFIG.systemStatus}
         </div>
       </div>

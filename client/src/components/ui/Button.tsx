@@ -3,7 +3,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  children: React.ReactNode;
+  children?: React.ReactNode;
   variant?: "primary" | "secondary" | "outline" | "ghost" | "terminal";
   size?: "sm" | "md" | "lg";
   href?: string;
@@ -33,15 +33,15 @@ export function Button({
 
   const variantStyles = {
     primary:
-      "bg-[#00ff66] text-[#050807] border border-[#00ff66] hover:bg-[#10b981] hover:border-[#10b981] hover:shadow-[0_0_12px_rgba(0,255,102,0.3)] active:translate-y-0.5",
+      "bg-[#047857] text-white hover:bg-[#065f46] border border-[#047857] shadow-sm dark:bg-[#00ff66] dark:text-[#050807] dark:border-[#00ff66] dark:hover:bg-[#10b981] dark:hover:border-[#10b981] dark:hover:shadow-[0_0_12px_rgba(0,255,102,0.3)] active:translate-y-0.5",
     secondary:
-      "bg-[#13221b] text-[#34d399] border border-[#1d3c2e] hover:bg-[#1a3227] hover:border-[#34d399] hover:text-[#00ff66] active:translate-y-0.5",
+      "bg-[var(--bg-secondary)] text-[var(--text-secondary)] border border-[var(--border-color)] hover:bg-[var(--bg-panel)] hover:border-[var(--accent-green)] hover:text-[var(--accent-green)] active:translate-y-0.5",
     outline:
-      "bg-transparent text-[#e5e7eb] border border-[#374151] hover:border-[#00ff66] hover:text-[#00ff66] active:translate-y-0.5",
+      "bg-transparent text-[var(--text-primary)] border border-[var(--border-color)] hover:border-[var(--accent-green)] hover:text-[var(--accent-green)] active:translate-y-0.5",
     ghost:
-      "bg-transparent text-[#9ca3af] hover:text-[#00ff66] hover:bg-[#13221b]/50",
+      "bg-transparent text-[var(--text-muted)] hover:text-[var(--accent-green)] hover:bg-[var(--bg-secondary)]",
     terminal:
-      "bg-[#080d0a] text-[#00ff66] border border-[#1d3c2e] hover:border-[#00ff66] hover:shadow-[0_0_8px_rgba(0,255,102,0.2)]",
+      "bg-[var(--bg-panel)] text-[var(--accent-green)] border border-[var(--border-color)] hover:border-[var(--accent-green)] hover:shadow-[0_0_8px_var(--accent-glow)]",
   };
 
   const sizeStyles = {

@@ -1,7 +1,7 @@
 
 'use client';
 
-import { memo, useEffect, useRef, type CSSProperties } from 'react';
+import { memo, useEffect, useRef, useMemo, type CSSProperties } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Mail01Icon } from '@hugeicons/core-free-icons';
 
@@ -282,16 +282,21 @@ const ProfileCard = ({
   const rootRef = useRef<HTMLDivElement>(null);
   const engineRef = useRef<Engine | null>(null);
 
-  const settings = {
-    enableTilt,
-    tiltStrength,
-    parallax,
-    mobileTiltSensitivity,
-    intro,
-  };
+  const settings = useMemo(
+    () => ({
+      enableTilt,
+      tiltStrength,
+      parallax,
+      mobileTiltSensitivity,
+      intro,
+    }),
+    [enableTilt, tiltStrength, parallax, mobileTiltSensitivity, intro]
+  );
 
   const settingsRef = useRef(settings);
-  settingsRef.current = settings;
+  useEffect(() => {
+    settingsRef.current = settings;
+  }, [settings]);
 
   useEffect(() => {
     const root = rootRef.current;

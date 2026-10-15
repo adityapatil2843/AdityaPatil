@@ -50,7 +50,7 @@ export function SocialLinksList({
           rel="noopener noreferrer"
           aria-label={`Visit Aditya's ${link.name} profile`}
           className={cn(
-            "inline-flex items-center gap-2 px-3 py-2 text-xs font-mono border border-[#1d3c2e] bg-[#0c1410] text-[#9ca3af] hover:text-[#00ff66] hover:border-[#00ff66] hover:bg-[#13221b] transition-all cursor-pointer select-none",
+            "inline-flex items-center gap-2 px-3 py-2 text-xs font-mono border border-[var(--border-color)] bg-[var(--bg-panel)] text-[var(--text-muted)] hover:text-[var(--accent-green)] hover:border-[var(--accent-green)] hover:bg-[var(--bg-secondary)] transition-all cursor-pointer select-none",
             itemClassName
           )}
         >

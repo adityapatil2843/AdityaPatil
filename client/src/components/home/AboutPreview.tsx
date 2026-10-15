@@ -11,7 +11,7 @@ interface AboutPreviewProps {
 
 export function AboutPreview({ profile }: AboutPreviewProps) {
   return (
-    <section className="py-12 sm:py-20 border-b border-[#14231b]">
+    <section className="py-12 sm:py-20 border-b border-[var(--border-color)]">
       <Container size="full">
         <SectionHeading
           number="01"
@@ -22,9 +22,9 @@ export function AboutPreview({ profile }: AboutPreviewProps) {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Main Bio Text (7 cols) */}
-          <div className="lg:col-span-7 space-y-4 font-mono text-sm sm:text-base text-[#9ca3af] leading-relaxed">
+          <div className="lg:col-span-7 space-y-4 font-mono text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
             {profile.bio.slice(0, 2).map((paragraph, idx) => (
-              <p key={idx} className="text-[#a7f3d0]">
+              <p key={idx} className="text-[var(--text-secondary)]">
                 {paragraph}
               </p>
             ))}
@@ -43,16 +43,16 @@ export function AboutPreview({ profile }: AboutPreviewProps) {
 
           {/* Philosophy & Architecture Pillars (5 cols) */}
           <div className="lg:col-span-5">
-            <div className="terminal-box bg-[#0c1410] p-5 sm:p-6 border border-[#1d3c2e]">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#00ff66] uppercase mb-4 pb-2 border-b border-[#14231b]">
-                <Terminal className="w-4 h-4 text-[#34d399]" />
+            <div className="terminal-box p-5 sm:p-6 border border-[var(--border-color)]">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold text-[var(--accent-green)] uppercase mb-4 pb-2 border-b border-[var(--border-color)]">
+                <Terminal className="w-4 h-4 text-[var(--accent-green)]" />
                 <span>CORE_ENGINEERING_PILLARS</span>
               </div>
 
-              <ul className="space-y-3 font-mono text-xs text-[#a7f3d0]">
+              <ul className="space-y-3 font-mono text-xs text-[var(--text-secondary)]">
                 {profile.philosophy.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#00ff66] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[var(--accent-green)] shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}

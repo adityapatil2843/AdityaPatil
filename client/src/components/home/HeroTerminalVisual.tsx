@@ -41,7 +41,7 @@ export function HeroTerminalVisual({ welcomeLines }: HeroTerminalVisualProps) {
         response = "REDIRECT: Run `/about` in your browser to view full biography.";
         break;
       case "projects":
-        response = "FOUND: 5 production-grade AI & Full-Stack engineering projects.";
+        response = "FOUND: 5 pinned GitHub engineering projects.";
         break;
       case "skills":
         response = "STACK: TypeScript, Python, React, Next.js, Node.js, PyTorch, MongoDB, Docker";
@@ -73,10 +73,10 @@ export function HeroTerminalVisual({ welcomeLines }: HeroTerminalVisualProps) {
     >
       {/* Boot Logs */}
       <div className="space-y-1.5 overflow-y-auto pr-1">
-        <div className="text-[#34d399]/60 mb-2">// INITIALIZING SYSTEM CORE...</div>
+        <div className="text-[var(--text-muted)] mb-2">{"//"} INITIALIZING SYSTEM CORE...</div>
         {lines.map((line, idx) => (
-          <div key={idx} className="text-[#a7f3d0] flex items-start gap-1.5">
-            <span className="text-[#00ff66] font-bold">{`>`}</span>
+          <div key={idx} className="text-[var(--text-secondary)] flex items-start gap-1.5">
+            <span className="text-[var(--accent-green)] font-bold">{`>`}</span>
             <span>{line}</span>
           </div>
         ))}
@@ -86,8 +86,8 @@ export function HeroTerminalVisual({ welcomeLines }: HeroTerminalVisualProps) {
             key={i}
             className={
               h.startsWith(">")
-                ? "text-[#00ff66] font-semibold"
-                : "text-[#6ee7b7]/80 pl-2"
+                ? "text-[var(--accent-green)] font-semibold"
+                : "text-[var(--text-muted)] pl-2"
             }
           >
             {h}
@@ -98,18 +98,18 @@ export function HeroTerminalVisual({ welcomeLines }: HeroTerminalVisualProps) {
       {/* Interactive Command Input */}
       <form
         onSubmit={handleCommand}
-        className="mt-3 pt-2 border-t border-[#1d3c2e] flex items-center gap-2"
+        className="mt-3 pt-2 border-t border-[var(--border-color)] flex items-center gap-2"
       >
-        <span className="text-[#00ff66] font-bold">{`guest@aditya:~$`}</span>
+        <span className="text-[var(--accent-green)] font-bold">{`guest@aditya:~$`}</span>
         <input
           type="text"
           value={inputVal}
           onChange={(e) => setInputVal(e.target.value)}
           placeholder="type 'help'..."
           aria-label="Terminal command prompt"
-          className="bg-transparent text-[#00ff66] focus:outline-none flex-1 text-xs font-mono placeholder-[#34d399]/40"
+          className="bg-transparent text-[var(--accent-green)] focus:outline-none flex-1 text-xs font-mono placeholder-[var(--text-dim)]/50"
         />
-        <span className="w-2 h-3.5 bg-[#00ff66] animate-terminal-cursor" />
+        <span className="w-2 h-3.5 bg-[var(--accent-green)] animate-terminal-cursor" />
       </form>
     </TerminalWindow>
   );

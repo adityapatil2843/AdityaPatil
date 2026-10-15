@@ -11,3 +11,5 @@ export interface Experience {
   highlights: string[];
   technologies: string[];
 }
+
+export type ExperienceItem = Experience;

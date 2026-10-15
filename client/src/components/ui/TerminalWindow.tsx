@@ -21,12 +21,12 @@ export function TerminalWindow({
   return (
     <div
       className={cn(
-        "terminal-box rounded-none overflow-hidden transition-all duration-200",
+        "terminal-box rounded-none overflow-hidden transition-all duration-200 border border-[var(--border-color)]",
         className
       )}
     >
       {/* 90s Window Title Bar */}
-      <div className="flex items-center justify-between px-3 py-2 bg-[#121c17] dark:bg-[#121c17] border-b border-[#1d3c2e] select-none">
+      <div className="flex items-center justify-between px-3 py-2 bg-[var(--terminal-header)] border-b border-[var(--border-color)] select-none">
         <div className="flex items-center gap-2">
           {/* Classic 3 retro window control dots */}
           <div className="flex items-center gap-1.5">
@@ -34,22 +34,22 @@ export function TerminalWindow({
             <span className="w-2.5 h-2.5 rounded-none bg-[#f59e0b] border border-[#78350f] inline-block opacity-80" />
             <span className="w-2.5 h-2.5 rounded-none bg-[#10b981] border border-[#064e3b] inline-block opacity-80" />
           </div>
-          <span className="text-xs font-mono font-bold tracking-wider text-[#d1fae5] uppercase truncate max-w-[200px] sm:max-w-none">
+          <span className="text-xs font-mono font-bold tracking-wider text-[var(--text-primary)] uppercase truncate max-w-[200px] sm:max-w-none">
             {title}
           </span>
         </div>
 
         <div className="flex items-center gap-3">
           {headerRight}
-          <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-mono text-[#00ff66]">
-            <span className="inline-block w-1.5 h-1.5 bg-[#00ff66] animate-pulse" />
-            <span>{statusText}</span>
+          <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-mono text-[var(--accent-green)]">
+            <span className="inline-block w-1.5 h-1.5 bg-[var(--accent-green)] animate-pulse" />
+            <span className="font-semibold">{statusText}</span>
           </div>
         </div>
       </div>
 
       {/* Terminal Body */}
-      <div className={cn("p-4 sm:p-6 bg-[#090d0b] dark:bg-[#090d0b]", bodyClassName)}>
+      <div className={cn("p-4 sm:p-6 bg-[var(--bg-panel)] text-[var(--text-primary)]", bodyClassName)}>
         {children}
       </div>
     </div>

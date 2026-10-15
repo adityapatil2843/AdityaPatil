@@ -10,10 +10,10 @@ interface HeroProps {
 
 export function Hero({ profile }: HeroProps) {
   return (
-    <section className="relative pt-8 sm:pt-14 pb-12 sm:pb-20 border-b border-[#14231b] retro-grid scanlines overflow-hidden">
+    <section className="relative pt-8 sm:pt-14 pb-12 sm:pb-20 border-b border-[var(--border-color)] retro-grid scanlines overflow-hidden">
       {/* Background Anime Image (Itachi Sharingan) */}
       <div className="absolute inset-0 z-0 pointer-events-none select-none flex items-center justify-center overflow-hidden">
-        <div className="relative w-full h-full opacity-35 mix-blend-screen scale-105">
+        <div className="relative w-full h-full opacity-15 mix-blend-multiply dark:opacity-35 dark:mix-blend-screen scale-105 transition-opacity">
           <Image
             src="/anime/redmoon.gif"
             alt="Itachi Sharingan background"

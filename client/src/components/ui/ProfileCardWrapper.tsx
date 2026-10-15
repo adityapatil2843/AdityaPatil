@@ -1,6 +1,8 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import { useTheme } from 'next-themes';
+import { useMounted } from '@/hooks/useMounted';
 import ProfileCard from './ProfileCard';
 
 export interface ProfileCardWrapperProps {
@@ -40,7 +42,7 @@ export default function ProfileCardWrapper({
   iconUrl,
   miniAvatarUrl = '/images/aditya.png',
   showUserInfo = true,
-  theme = 'dark',
+  theme,
   backdropColor,
   radius = 16,
   holo = 0.8,
@@ -55,7 +57,10 @@ export default function ProfileCardWrapper({
   onContactClick,
 }: ProfileCardWrapperProps) {
   const router = useRouter();
+  const { resolvedTheme } = useTheme();
+  const mounted = useMounted();
 
+  const activeTheme: 'dark' | 'light' = theme ?? (mounted && resolvedTheme === 'light' ? 'light' : 'dark');
   const handleContact = onContactClick ?? (() => router.push('/contact'));
 
   return (
@@ -70,7 +75,7 @@ export default function ProfileCardWrapper({
       iconUrl={iconUrl}
       miniAvatarUrl={miniAvatarUrl}
       showUserInfo={showUserInfo}
-      theme={theme}
+      theme={activeTheme}
       backdropColor={backdropColor}
       radius={radius}
       holo={holo}

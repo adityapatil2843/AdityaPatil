@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, Terminal } from "lucide-react";
-import { NAV_LINKS, SITE_CONFIG } from "@/lib/constants";
+import { NAV_LINKS } from "@/lib/constants";
 import { Container } from "@/components/ui/Container";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { MobileMenu } from "./MobileMenu";
@@ -27,21 +27,21 @@ export function Navbar() {
       <header
         className={`sticky top-0 z-40 w-full transition-all duration-200 border-b ${
           isScrolled
-            ? "bg-[#080d0a]/90 backdrop-blur-md border-[#1d3c2e] shadow-lg shadow-black/40"
-            : "bg-[#080c0a] border-[#14231b]"
+            ? "bg-[var(--bg-primary)]/90 backdrop-blur-md border-[var(--border-color)] shadow-md shadow-black/10 dark:shadow-black/40"
+            : "bg-[var(--bg-primary)] border-[var(--border-color)]"
         }`}
       >
         <Container size="full" className="flex items-center justify-between h-14 sm:h-16">
           {/* Retro Logo */}
           <Link
             href="/"
-            className="flex items-center gap-2 font-mono text-sm sm:text-base font-bold text-[#d1fae5] hover:text-[#00ff66] transition-colors group"
+            className="flex items-center gap-2 font-mono text-sm sm:text-base font-bold text-[var(--text-primary)] hover:text-[var(--accent-green)] transition-colors group"
           >
-            <span className="p-1.5 bg-[#13221b] border border-[#1d3c2e] text-[#00ff66] group-hover:border-[#00ff66] transition-colors">
+            <span className="p-1.5 bg-[var(--bg-secondary)] border border-[var(--border-color)] text-[var(--accent-green)] group-hover:border-[var(--accent-green)] transition-colors">
               <Terminal className="w-4 h-4" />
             </span>
             <span className="tracking-widest">
-              ADITYA<span className="text-[#00ff66]">.PATIL</span>
+              ADITYA<span className="text-[var(--accent-green)]">.PATIL</span>
             </span>
           </Link>
 
@@ -55,8 +55,8 @@ export function Navbar() {
                   href={link.href}
                   className={`px-3 py-1.5 transition-all uppercase tracking-wider border ${
                     isActive
-                      ? "bg-[#13221b] text-[#00ff66] border-[#00ff66] shadow-[0_0_8px_rgba(0,255,102,0.2)]"
-                      : "border-transparent text-[#9ca3af] hover:text-[#00ff66] hover:border-[#1d3c2e] hover:bg-[#0f1914]"
+                      ? "bg-[var(--bg-secondary)] text-[var(--accent-green)] border-[var(--accent-green)] shadow-sm font-semibold"
+                      : "border-transparent text-[var(--text-muted)] hover:text-[var(--accent-green)] hover:border-[var(--border-color)] hover:bg-[var(--bg-secondary)]"
                   }`}
                 >
                   {link.name}
@@ -73,7 +73,7 @@ export function Navbar() {
             <button
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden p-2 text-[#34d399] hover:text-[#00ff66] border border-[#1d3c2e] hover:border-[#00ff66] bg-[#0c1410] cursor-pointer"
+              className="lg:hidden p-2 text-[var(--text-secondary)] hover:text-[var(--accent-green)] border border-[var(--border-color)] hover:border-[var(--accent-green)] bg-[var(--bg-secondary)] hover:bg-[var(--bg-panel)] cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>

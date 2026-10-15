@@ -67,7 +67,7 @@ export default function AdminDashboardPage() {
   if (isLoading) {
     return (
       <div className="min-h-[80vh] flex flex-col items-center justify-center p-4">
-        <div className="flex items-center gap-3 text-sm font-mono text-[#00ff66]">
+        <div className="flex items-center gap-3 text-sm font-mono text-[var(--accent-green)]">
           <Loader2 className="w-5 h-5 animate-spin" />
           <span>VERIFYING ADMIN CREDENTIALS & INITIALIZING DASHBOARD...</span>
         </div>
@@ -91,38 +91,38 @@ export default function AdminDashboardPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 font-mono">
       {/* Top Header Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#1a2f24] mb-8">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[var(--border-color)] mb-8">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="inline-block w-2.5 h-2.5 bg-[#00ff66] animate-pulse" />
-            <span className="text-xs text-[#00ff66] font-bold tracking-widest uppercase">
+            <span className="inline-block w-2.5 h-2.5 bg-[var(--accent-green)] animate-pulse" />
+            <span className="text-xs text-[var(--accent-green)] font-bold tracking-widest uppercase">
               ADMIN CONTROL PANEL
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#d1fae5] uppercase tracking-wide">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] uppercase tracking-wide">
             PORTFOLIO SYSTEM CONSOLE
           </h1>
         </div>
 
         {/* User Identity & Logout */}
-        <div className="flex items-center flex-wrap gap-3 bg-[#0d1410] border border-[#1a2f24] p-2.5">
-          <div className="flex items-center gap-2.5 pr-3 border-r border-[#1a2f24]">
+        <div className="flex items-center flex-wrap gap-3 bg-[var(--bg-secondary)] border border-[var(--border-color)] p-2.5">
+          <div className="flex items-center gap-2.5 pr-3 border-r border-[var(--border-color)]">
             {currentUser.avatar ? (
               <img
                 src={currentUser.avatar}
                 alt={currentUser.name}
-                className="w-8 h-8 rounded-none border border-[#00ff66]/40 object-cover"
+                className="w-8 h-8 rounded-none border border-[var(--accent-green)]/40 object-cover"
               />
             ) : (
-              <div className="w-8 h-8 bg-[#13221b] border border-[#1d3c2e] flex items-center justify-center text-[#00ff66] text-xs font-bold">
+              <div className="w-8 h-8 bg-[var(--bg-panel)] border border-[var(--border-color)] flex items-center justify-center text-[var(--accent-green)] text-xs font-bold">
                 {currentUser.name ? currentUser.name.charAt(0).toUpperCase() : "A"}
               </div>
             )}
             <div className="text-left">
-              <div className="text-xs font-bold text-[#d1fae5] truncate max-w-[150px]">
+              <div className="text-xs font-bold text-[var(--text-primary)] truncate max-w-[150px]">
                 {currentUser.name}
               </div>
-              <div className="text-[10px] text-[#6ee7b7] truncate max-w-[150px]">
+              <div className="text-[10px] text-[var(--text-muted)] truncate max-w-[150px]">
                 {currentUser.email}
               </div>
             </div>
@@ -132,7 +132,7 @@ export default function AdminDashboardPage() {
             <Link
               href="/"
               target="_blank"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#121c17] hover:bg-[#1a2f24] border border-[#1d3c2e] hover:border-[#00ff66] text-xs text-[#a7f3d0] hover:text-[#00ff66] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--bg-panel)] hover:bg-[var(--bg-secondary)] border border-[var(--border-color)] hover:border-[var(--accent-green)] text-xs text-[var(--text-secondary)] hover:text-[var(--accent-green)] transition-colors"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">LIVE SITE</span>
@@ -143,7 +143,7 @@ export default function AdminDashboardPage() {
               size="sm"
               onClick={handleLogout}
               disabled={isLoggingOut}
-              className="border-red-900/60 hover:border-red-500 hover:text-red-400 text-red-300 bg-red-950/20"
+              className="border-red-300 dark:border-red-900/60 hover:border-red-500 hover:text-red-600 dark:hover:text-red-400 text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/20"
               icon={
                 isLoggingOut ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -162,7 +162,7 @@ export default function AdminDashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Navigation Sidebar */}
         <div className="lg:col-span-3 space-y-2">
-          <div className="text-xs text-[#6ee7b7] px-2 mb-2 font-bold tracking-wider">
+          <div className="text-xs text-[var(--text-muted)] px-2 mb-2 font-bold tracking-wider">
             SYSTEM NAVIGATION
           </div>
           {navItems.map((item) => {
@@ -174,32 +174,32 @@ export default function AdminDashboardPage() {
                 onClick={() => setActiveTab(item.id as TabType)}
                 className={`w-full flex items-center justify-between px-3.5 py-3 text-xs font-mono transition-all text-left border cursor-pointer ${
                   isActive
-                    ? "bg-[#13221b] text-[#00ff66] border-[#00ff66] shadow-[0_0_8px_rgba(0,255,102,0.15)] font-bold"
-                    : "bg-[#0d1410] text-[#a7f3d0] border-[#1a2f24] hover:bg-[#121c17] hover:border-[#2d5a45] hover:text-[#d1fae5]"
+                    ? "bg-[var(--bg-secondary)] text-[var(--accent-green)] border-[var(--accent-green)] shadow-xs font-bold"
+                    : "bg-[var(--bg-panel)] text-[var(--text-secondary)] border-[var(--border-color)] hover:bg-[var(--bg-secondary)] hover:border-[var(--border-bright)] hover:text-[var(--text-primary)]"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Icon className={`w-4 h-4 ${isActive ? "text-[#00ff66]" : "text-[#6ee7b7]"}`} />
+                  <Icon className={`w-4 h-4 ${isActive ? "text-[var(--accent-green)]" : "text-[var(--text-muted)]"}`} />
                   <span>{item.label}</span>
                 </div>
-                {isActive && <span className="text-[10px] text-[#00ff66]">ACTIVE</span>}
+                {isActive && <span className="text-[10px] text-[var(--accent-green)]">ACTIVE</span>}
               </button>
             );
           })}
 
           <div className="pt-6">
-            <div className="p-3 bg-[#0d1410] border border-[#1a2f24] text-[11px] text-[#6ee7b7] space-y-2">
-              <div className="flex items-center justify-between text-[#00ff66] font-bold">
+            <div className="p-3 bg-[var(--bg-secondary)] border border-[var(--border-color)] text-[11px] text-[var(--text-muted)] space-y-2">
+              <div className="flex items-center justify-between text-[var(--accent-green)] font-bold">
                 <span>SECURITY LEVEL</span>
                 <span>ROOT ADMIN</span>
               </div>
               <div className="flex items-center justify-between">
                 <span>AUTH METHOD</span>
-                <span className="uppercase text-[#d1fae5]">{currentUser.provider || "LOCAL"}</span>
+                <span className="uppercase text-[var(--text-primary)]">{currentUser.provider || "LOCAL"}</span>
               </div>
               <div className="flex items-center justify-between">
                 <span>SESSION STATUS</span>
-                <span className="text-emerald-400">ENCRYPTED</span>
+                <span className="text-[var(--accent-green)]">ENCRYPTED</span>
               </div>
             </div>
           </div>
@@ -211,60 +211,60 @@ export default function AdminDashboardPage() {
             <div className="space-y-6">
               {/* Quick Status Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="p-4 bg-[#0d1410] border border-[#1a2f24]">
-                  <div className="flex items-center justify-between text-[#6ee7b7] text-xs mb-2">
+                <div className="p-4 bg-[var(--bg-panel)] border border-[var(--border-color)]">
+                  <div className="flex items-center justify-between text-[var(--text-secondary)] text-xs mb-2">
                     <span>DATABASE STATUS</span>
-                    <Database className="w-4 h-4 text-[#00ff66]" />
+                    <Database className="w-4 h-4 text-[var(--accent-green)]" />
                   </div>
-                  <div className="text-xl font-bold text-[#d1fae5]">ONLINE</div>
-                  <div className="text-[10px] text-[#34d399] mt-1">MongoDB Atlas / Mongoose</div>
+                  <div className="text-xl font-bold text-[var(--text-primary)]">ONLINE</div>
+                  <div className="text-[10px] text-[var(--text-muted)] mt-1">MongoDB Atlas / Mongoose</div>
                 </div>
 
-                <div className="p-4 bg-[#0d1410] border border-[#1a2f24]">
-                  <div className="flex items-center justify-between text-[#6ee7b7] text-xs mb-2">
+                <div className="p-4 bg-[var(--bg-panel)] border border-[var(--border-color)]">
+                  <div className="flex items-center justify-between text-[var(--text-secondary)] text-xs mb-2">
                     <span>ACTIVE ADMIN</span>
-                    <ShieldCheck className="w-4 h-4 text-[#00ff66]" />
+                    <ShieldCheck className="w-4 h-4 text-[var(--accent-green)]" />
                   </div>
-                  <div className="text-xl font-bold text-[#d1fae5]">1 SESSION</div>
-                  <div className="text-[10px] text-[#34d399] mt-1">HttpOnly Cookie Protected</div>
+                  <div className="text-xl font-bold text-[var(--text-primary)]">1 SESSION</div>
+                  <div className="text-[10px] text-[var(--text-muted)] mt-1">HttpOnly Cookie Protected</div>
                 </div>
 
-                <div className="p-4 bg-[#0d1410] border border-[#1a2f24]">
-                  <div className="flex items-center justify-between text-[#6ee7b7] text-xs mb-2">
+                <div className="p-4 bg-[var(--bg-panel)] border border-[var(--border-color)]">
+                  <div className="flex items-center justify-between text-[var(--text-secondary)] text-xs mb-2">
                     <span>API SERVER</span>
-                    <Server className="w-4 h-4 text-[#00ff66]" />
+                    <Server className="w-4 h-4 text-[var(--accent-green)]" />
                   </div>
-                  <div className="text-xl font-bold text-[#d1fae5]">READY</div>
-                  <div className="text-[10px] text-[#34d399] mt-1">Express.js on Node.js</div>
+                  <div className="text-xl font-bold text-[var(--text-primary)]">READY</div>
+                  <div className="text-[10px] text-[var(--text-muted)] mt-1">Express.js on Node.js</div>
                 </div>
               </div>
 
               {/* Main Overview Terminal Window */}
               <TerminalWindow title="SYSTEM_OVERVIEW.SYS" statusText="STABLE">
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between border-b border-[#1a2f24] pb-3">
+                  <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-3">
                     <div>
-                      <h2 className="text-base font-bold text-[#d1fae5]">
+                      <h2 className="text-base font-bold text-[var(--text-primary)]">
                         ADMINISTRATION CONSOLE READY
                       </h2>
-                      <p className="text-xs text-[#6ee7b7] mt-0.5">
+                      <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                         Authentication and role verification are successfully working.
                       </p>
                     </div>
                   </div>
 
-                  <div className="text-xs text-[#a7f3d0] leading-relaxed space-y-2">
+                  <div className="text-xs text-[var(--text-secondary)] leading-relaxed space-y-2">
                     <p>
-                      Welcome back, <strong className="text-[#00ff66]">{currentUser.name}</strong>.
+                      Welcome back, <strong className="text-[var(--accent-green)]">{currentUser.name}</strong>.
                       Your administrator session is verified and authorized for backend configuration.
                     </p>
-                    <p className="text-[#6ee7b7]">
+                    <p className="text-[var(--text-muted)]">
                       In the subsequent phases, complete CRUD interfaces for Projects, Experience, Blog
                       Posts, and Media Assets will be linked to this panel.
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-[#1a2f24] flex flex-wrap gap-3">
+                  <div className="pt-4 border-t border-[var(--border-color)] flex flex-wrap gap-3">
                     <Button
                       variant="primary"
                       size="sm"
@@ -291,16 +291,16 @@ export default function AdminDashboardPage() {
           {activeTab === "projects" && (
             <TerminalWindow title="PROJECTS_MANAGER.SYS" statusText="READY">
               <div className="space-y-4 text-center py-10">
-                <FolderKanban className="w-12 h-12 text-[#00ff66] mx-auto opacity-70" />
+                <FolderKanban className="w-12 h-12 text-[var(--accent-green)] mx-auto opacity-80" />
                 <div>
-                  <h3 className="text-base font-bold text-[#d1fae5] uppercase">
+                  <h3 className="text-base font-bold text-[var(--text-primary)] uppercase">
                     PROJECT MANAGEMENT MODULE
                   </h3>
-                  <p className="text-xs text-[#6ee7b7] mt-1 max-w-md mx-auto">
+                  <p className="text-xs text-[var(--text-secondary)] mt-1 max-w-md mx-auto">
                     Full CRUD capabilities for portfolio projects will be configured here in Phase 2.
                   </p>
                 </div>
-                <div className="inline-block px-3 py-1 bg-[#121c17] border border-[#1d3c2e] text-[11px] text-[#34d399]">
+                <div className="inline-block px-3 py-1 bg-[var(--bg-secondary)] border border-[var(--border-color)] text-[11px] text-[var(--text-muted)] font-mono">
                   STATUS: SHELL READY // CRUD PENDING
                 </div>
               </div>
@@ -310,16 +310,16 @@ export default function AdminDashboardPage() {
           {activeTab === "experience" && (
             <TerminalWindow title="EXPERIENCE_MANAGER.SYS" statusText="READY">
               <div className="space-y-4 text-center py-10">
-                <Briefcase className="w-12 h-12 text-[#00ff66] mx-auto opacity-70" />
+                <Briefcase className="w-12 h-12 text-[var(--accent-green)] mx-auto opacity-80" />
                 <div>
-                  <h3 className="text-base font-bold text-[#d1fae5] uppercase">
+                  <h3 className="text-base font-bold text-[var(--text-primary)] uppercase">
                     EXPERIENCE TIMELINE MODULE
                   </h3>
-                  <p className="text-xs text-[#6ee7b7] mt-1 max-w-md mx-auto">
+                  <p className="text-xs text-[var(--text-secondary)] mt-1 max-w-md mx-auto">
                     Manage career history, companies, and roles.
                   </p>
                 </div>
-                <div className="inline-block px-3 py-1 bg-[#121c17] border border-[#1d3c2e] text-[11px] text-[#34d399]">
+                <div className="inline-block px-3 py-1 bg-[var(--bg-secondary)] border border-[var(--border-color)] text-[11px] text-[var(--text-muted)] font-mono">
                   STATUS: SHELL READY // CRUD PENDING
                 </div>
               </div>
@@ -329,16 +329,16 @@ export default function AdminDashboardPage() {
           {activeTab === "blog" && (
             <TerminalWindow title="BLOG_MANAGER.SYS" statusText="READY">
               <div className="space-y-4 text-center py-10">
-                <FileText className="w-12 h-12 text-[#00ff66] mx-auto opacity-70" />
+                <FileText className="w-12 h-12 text-[var(--accent-green)] mx-auto opacity-80" />
                 <div>
-                  <h3 className="text-base font-bold text-[#d1fae5] uppercase">
+                  <h3 className="text-base font-bold text-[var(--text-primary)] uppercase">
                     BLOG & ARTICLES MODULE
                   </h3>
-                  <p className="text-xs text-[#6ee7b7] mt-1 max-w-md mx-auto">
+                  <p className="text-xs text-[var(--text-secondary)] mt-1 max-w-md mx-auto">
                     Markdown / Rich-text article editor and publication workflows.
                   </p>
                 </div>
-                <div className="inline-block px-3 py-1 bg-[#121c17] border border-[#1d3c2e] text-[11px] text-[#34d399]">
+                <div className="inline-block px-3 py-1 bg-[var(--bg-secondary)] border border-[var(--border-color)] text-[11px] text-[var(--text-muted)] font-mono">
                   STATUS: SHELL READY // CRUD PENDING
                 </div>
               </div>
@@ -348,16 +348,16 @@ export default function AdminDashboardPage() {
           {activeTab === "media" && (
             <TerminalWindow title="MEDIA_GALLERY.SYS" statusText="READY">
               <div className="space-y-4 text-center py-10">
-                <ImageIcon className="w-12 h-12 text-[#00ff66] mx-auto opacity-70" />
+                <ImageIcon className="w-12 h-12 text-[var(--accent-green)] mx-auto opacity-80" />
                 <div>
-                  <h3 className="text-base font-bold text-[#d1fae5] uppercase">
+                  <h3 className="text-base font-bold text-[var(--text-primary)] uppercase">
                     MEDIA ASSETS & CLOUDINARY UPLOADS
                   </h3>
-                  <p className="text-xs text-[#6ee7b7] mt-1 max-w-md mx-auto">
+                  <p className="text-xs text-[var(--text-secondary)] mt-1 max-w-md mx-auto">
                     Upload images, screenshots, and diagrams with automated CDN optimization.
                   </p>
                 </div>
-                <div className="inline-block px-3 py-1 bg-[#121c17] border border-[#1d3c2e] text-[11px] text-[#34d399]">
+                <div className="inline-block px-3 py-1 bg-[var(--bg-secondary)] border border-[var(--border-color)] text-[11px] text-[var(--text-muted)] font-mono">
                   STATUS: SHELL READY // CRUD PENDING
                 </div>
               </div>
@@ -367,34 +367,34 @@ export default function AdminDashboardPage() {
           {activeTab === "profile" && (
             <TerminalWindow title="ADMIN_SETTINGS.SYS" statusText="READY">
               <div className="space-y-4 py-4">
-                <div className="border-b border-[#1a2f24] pb-3">
-                  <h3 className="text-base font-bold text-[#d1fae5] uppercase">
+                <div className="border-b border-[var(--border-color)] pb-3">
+                  <h3 className="text-base font-bold text-[var(--text-primary)] uppercase">
                     ADMINISTRATOR PROFILE
                   </h3>
-                  <p className="text-xs text-[#6ee7b7] mt-0.5">
+                  <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                     Account details and security preferences.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                  <div className="p-3 bg-[#0d1410] border border-[#1a2f24]">
-                    <div className="text-[#6ee7b7] text-[10px] mb-1">NAME</div>
-                    <div className="text-[#d1fae5] font-bold">{currentUser.name}</div>
+                  <div className="p-3 bg-[var(--bg-panel)] border border-[var(--border-color)]">
+                    <div className="text-[var(--text-muted)] text-[10px] mb-1">NAME</div>
+                    <div className="text-[var(--text-primary)] font-bold">{currentUser.name}</div>
                   </div>
 
-                  <div className="p-3 bg-[#0d1410] border border-[#1a2f24]">
-                    <div className="text-[#6ee7b7] text-[10px] mb-1">EMAIL</div>
-                    <div className="text-[#d1fae5] font-bold">{currentUser.email}</div>
+                  <div className="p-3 bg-[var(--bg-panel)] border border-[var(--border-color)]">
+                    <div className="text-[var(--text-muted)] text-[10px] mb-1">EMAIL</div>
+                    <div className="text-[var(--text-primary)] font-bold">{currentUser.email}</div>
                   </div>
 
-                  <div className="p-3 bg-[#0d1410] border border-[#1a2f24]">
-                    <div className="text-[#6ee7b7] text-[10px] mb-1">ROLE</div>
-                    <div className="text-[#00ff66] font-bold uppercase">{currentUser.role}</div>
+                  <div className="p-3 bg-[var(--bg-panel)] border border-[var(--border-color)]">
+                    <div className="text-[var(--text-muted)] text-[10px] mb-1">ROLE</div>
+                    <div className="text-[var(--accent-green)] font-bold uppercase">{currentUser.role}</div>
                   </div>
 
-                  <div className="p-3 bg-[#0d1410] border border-[#1a2f24]">
-                    <div className="text-[#6ee7b7] text-[10px] mb-1">AUTH PROVIDER</div>
-                    <div className="text-[#d1fae5] font-bold uppercase">
+                  <div className="p-3 bg-[var(--bg-panel)] border border-[var(--border-color)]">
+                    <div className="text-[var(--text-muted)] text-[10px] mb-1">AUTH PROVIDER</div>
+                    <div className="text-[var(--text-primary)] font-bold uppercase">
                       {currentUser.provider || "LOCAL"}
                     </div>
                   </div>

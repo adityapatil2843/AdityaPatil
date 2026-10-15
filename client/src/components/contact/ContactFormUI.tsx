@@ -46,9 +46,9 @@ export function ContactFormUI() {
       <div>
         <label
           htmlFor="contact-name"
-          className="block text-xs font-semibold text-[#d1fae5] uppercase mb-1"
+          className="block text-xs font-semibold text-[var(--text-secondary)] uppercase mb-1"
         >
-          // SENDER_NAME *
+          {"//"} SENDER_NAME *
         </label>
         <input
           id="contact-name"
@@ -58,7 +58,7 @@ export function ContactFormUI() {
           onChange={handleChange}
           placeholder="e.g. Alex Morgan"
           required
-          className="w-full px-3.5 py-2.5 bg-[#090d0b] border border-[#1d3c2e] focus:border-[#00ff66] text-sm text-[#f3f4f6] placeholder-[#4b5563] outline-none transition-colors"
+          className="w-full px-3.5 py-2.5 bg-[var(--bg-secondary)] border border-[var(--border-color)] focus:border-[var(--accent-green)] focus:ring-1 focus:ring-[var(--accent-green)] text-sm text-[var(--text-primary)] placeholder-[var(--text-dim)]/50 outline-none transition-colors"
         />
       </div>
 
@@ -66,9 +66,9 @@ export function ContactFormUI() {
       <div>
         <label
           htmlFor="contact-email"
-          className="block text-xs font-semibold text-[#d1fae5] uppercase mb-1"
+          className="block text-xs font-semibold text-[var(--text-secondary)] uppercase mb-1"
         >
-          // SENDER_EMAIL *
+          {"//"} SENDER_EMAIL *
         </label>
         <input
           id="contact-email"
@@ -78,7 +78,7 @@ export function ContactFormUI() {
           onChange={handleChange}
           placeholder="e.g. alex@example.com"
           required
-          className="w-full px-3.5 py-2.5 bg-[#090d0b] border border-[#1d3c2e] focus:border-[#00ff66] text-sm text-[#f3f4f6] placeholder-[#4b5563] outline-none transition-colors"
+          className="w-full px-3.5 py-2.5 bg-[var(--bg-secondary)] border border-[var(--border-color)] focus:border-[var(--accent-green)] focus:ring-1 focus:ring-[var(--accent-green)] text-sm text-[var(--text-primary)] placeholder-[var(--text-dim)]/50 outline-none transition-colors"
         />
       </div>
 
@@ -86,9 +86,9 @@ export function ContactFormUI() {
       <div>
         <label
           htmlFor="contact-subject"
-          className="block text-xs font-semibold text-[#d1fae5] uppercase mb-1"
+          className="block text-xs font-semibold text-[var(--text-secondary)] uppercase mb-1"
         >
-          // TOPIC / SUBJECT
+          {"//"} TOPIC / SUBJECT
         </label>
         <input
           id="contact-subject"
@@ -97,7 +97,7 @@ export function ContactFormUI() {
           value={formData.subject}
           onChange={handleChange}
           placeholder="e.g. AI Engineering Collaboration / Job Opportunity"
-          className="w-full px-3.5 py-2.5 bg-[#090d0b] border border-[#1d3c2e] focus:border-[#00ff66] text-sm text-[#f3f4f6] placeholder-[#4b5563] outline-none transition-colors"
+          className="w-full px-3.5 py-2.5 bg-[var(--bg-secondary)] border border-[var(--border-color)] focus:border-[var(--accent-green)] focus:ring-1 focus:ring-[var(--accent-green)] text-sm text-[var(--text-primary)] placeholder-[var(--text-dim)]/50 outline-none transition-colors"
         />
       </div>
 
@@ -105,9 +105,9 @@ export function ContactFormUI() {
       <div>
         <label
           htmlFor="contact-message"
-          className="block text-xs font-semibold text-[#d1fae5] uppercase mb-1"
+          className="block text-xs font-semibold text-[var(--text-secondary)] uppercase mb-1"
         >
-          // MESSAGE_PAYLOAD *
+          {"//"} MESSAGE_PAYLOAD *
         </label>
         <textarea
           id="contact-message"
@@ -117,20 +117,20 @@ export function ContactFormUI() {
           onChange={handleChange}
           placeholder="Write your technical query or project details..."
           required
-          className="w-full px-3.5 py-2.5 bg-[#090d0b] border border-[#1d3c2e] focus:border-[#00ff66] text-sm text-[#f3f4f6] placeholder-[#4b5563] outline-none transition-colors resize-none"
+          className="w-full px-3.5 py-2.5 bg-[var(--bg-secondary)] border border-[var(--border-color)] focus:border-[var(--accent-green)] focus:ring-1 focus:ring-[var(--accent-green)] text-sm text-[var(--text-primary)] placeholder-[var(--text-dim)]/50 outline-none transition-colors resize-none"
         />
       </div>
 
       {/* Status Feedback */}
       {status === "success" && (
-        <div className="p-3 bg-[#062e1e] border border-[#00ff66] text-xs text-[#00ff66] flex items-center gap-2">
+        <div className="p-3 bg-emerald-50 text-emerald-900 border border-emerald-300 dark:bg-[#062e1e] dark:border-[#00ff66] dark:text-[#00ff66] text-xs flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{statusMessage}</span>
         </div>
       )}
 
       {status === "error" && (
-        <div className="p-3 bg-[#2e0606] border border-[#ef4444] text-xs text-[#fca5a5] flex items-center gap-2">
+        <div className="p-3 bg-red-50 text-red-900 border border-red-300 dark:bg-[#2e0606] dark:border-[#ef4444] dark:text-[#fca5a5] text-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{statusMessage}</span>
         </div>

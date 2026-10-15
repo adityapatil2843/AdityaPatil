@@ -34,8 +34,8 @@ export default async function ContactPage() {
               statusText="READY_FOR_INPUT"
               className="w-full"
             >
-              <div className="text-xs font-mono text-[#34d399]/70 mb-4 pb-2 border-b border-[#14231b]">
-                // TRANSMISSION BUFFER INITIALIZED — ENTER MESSAGE PARAMETERS
+              <div className="text-xs font-mono text-[var(--text-muted)] mb-4 pb-2 border-b border-[var(--border-color)]">
+                {"//"} TRANSMISSION BUFFER INITIALIZED — ENTER MESSAGE PARAMETERS
               </div>
               <ContactFormUI />
             </TerminalWindow>
