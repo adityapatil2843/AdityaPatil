@@ -53,7 +53,7 @@ export function Navbar() {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`px-3 py-1.5 transition-all uppercase tracking-wider border ${
+                  className={`px-3 py-1.5 transition-all uppercase tracking-wider border rounded-xl ${
                     isActive
                       ? "bg-[var(--bg-secondary)] text-[var(--accent-green)] border-[var(--accent-green)] shadow-sm font-semibold"
                       : "border-transparent text-[var(--text-muted)] hover:text-[var(--accent-green)] hover:border-[var(--border-color)] hover:bg-[var(--bg-secondary)]"

@@ -65,7 +65,7 @@ export default function RootLayout({
           disableTransitionOnChange={false}
         >
           {/* Top HUD Telemetry Bar */}
-          <SystemStatusBar />
+          {/* <SystemStatusBar /> */}
 
           {/* Sticky Retro Navbar */}
           <Navbar />

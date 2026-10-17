@@ -19,7 +19,7 @@ export function SkillsPreview({ skills }: SkillsPreviewProps) {
             number="03"
             tag="TECHNICAL CAPABILITIES"
             title="CORE STACK & TOOLS"
-            subtitle="Programming languages, frameworks, AI libraries, and cloud infrastructure."
+            //subtitle="Programming languages, frameworks, AI libraries, and cloud infrastructure."
             className="mb-0 sm:mb-0"
           />
 

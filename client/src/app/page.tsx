@@ -15,14 +15,16 @@ export default async function HomePage() {
       {/* Hero Section with Interactive 90s Terminal */}
       <Hero profile={profile} />
 
-      {/* About Section Overview */}
-      <AboutPreview profile={profile} />
-
       {/* Highlighted Engineering Projects */}
       <FeaturedProjects projects={featuredProjects} />
 
       {/* Core Technical Matrix */}
       <SkillsPreview skills={skills} />
+
+      {/* About Section Overview */}
+      <AboutPreview profile={profile} />
+
+      
 
       {/* Contact Call to Action */}
       <ContactCTA profile={profile} />

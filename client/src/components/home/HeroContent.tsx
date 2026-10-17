@@ -1,6 +1,6 @@
 'use client';
 import React from "react";
-import { ArrowRight, Terminal, Mail, Sparkles, Download } from "lucide-react";
+import { ArrowRight,Code2, Folder, FolderGit2, FolderKanban, Terminal, Mail, Sparkles, Download } from "lucide-react";
 import { Profile } from "@/types/profile";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
@@ -31,7 +31,7 @@ export function HeroContent({ profile }: HeroContentProps) {
         className="pointer-events-none fixed top-20 left-0 z-50 w-20 sm:w-28"
       /> */}
       {/* Top Status & System Prompt */}
-      <div className="flex flex-wrap items-center gap-2">
+      {/* <div className="flex flex-wrap items-center gap-2">
         <Badge variant="active" size="md">
           <span className="w-1.5 h-1.5 bg-emerald-600 dark:bg-[#00ff66] animate-pulse mr-1" />
           {profile.status}
@@ -39,14 +39,14 @@ export function HeroContent({ profile }: HeroContentProps) {
         <span className="text-xs text-[var(--text-muted)] hidden sm:inline">
           {"//"} KERNEL: READY
         </span>
-      </div>
+      </div> */}
 
       {/* Main Identity Heading */}
 
       <div className="space-y-2">
         <p className="text-xs sm:text-sm text-[var(--accent-green)] tracking-widest uppercase flex items-center gap-1.5">
           <Terminal className="w-4 h-4 text-[var(--accent-green)]" />
-          <span>INITIALIZING PROFILE:</span>
+          <span>Hii I Am:</span>
         </p>
 
         <motion.h1
@@ -69,46 +69,53 @@ export function HeroContent({ profile }: HeroContentProps) {
       </div>
 
       {/* Headline / Summary */}
-      <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-xl">
+      {/* <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-xl">
         {profile.headline}
-      </p>
+      </p> */}
 
       {/* Action Buttons */}
       <div className="flex flex-wrap items-center gap-3 pt-2">
-        <Button
-          href="/projects"
-          variant="primary"
-          size="lg"
-          icon={<ArrowRight className="w-4 h-4" />}
-        >
-          EXPLORE PROJECTS
-        </Button>
+  {/* Primary Action: Soft solid background with smooth hover/shadow */}
+  <Button
+    href="/projects"
+    variant="primary"
+    size="lg"
+    className="rounded-xl shadow-sm hover:shadow-md transition-all duration-200"
+    icon={<Code2 className="w-4 h-4" />}
+  >
+    My Projects
+  </Button>
 
-        <Button
-          href="/updated resume.pdf"
-          download="Aditya_Patil_Resume.pdf"
-          external
-          variant="outline"
-          size="lg"
-          icon={<Download className="w-4 h-4 text-[var(--accent-green)]" />}
-        >
-          RESUME
-        </Button>
+  {/* Outline Action: Subtle border with soft background tint on hover */}
+  <Button
+    href="/updated resume.pdf"
+    download="Aditya_Patil_Resume.pdf"
+    external
+    variant="outline"
+    size="lg"
+    className="rounded-xl border-slate-700/50 hover:bg-slate-800/40 transition-all duration-200"
+    icon={<Download className="w-4 h-4 text-[var(--accent-green)]" />}
+  >
+    Resume
+  </Button>
 
-        <Button
-          href="/contact"
-          variant="secondary"
-          size="lg"
-          icon={<Mail className="w-4 h-4" />}
-        >
-          CONTACT ME
-        </Button>
-      </div>
+  {/* Secondary Action: Muted background with soft text */}
+  <Button
+    href="/contact"
+    variant="secondary"
+    size="lg"
+    className="rounded-xl bg-slate-800/60 hover:bg-slate-800 transition-all duration-200"
+    icon={<Mail className="w-4 h-4" />}
+  >
+    Let's Connect
+  </Button>
+</div>
 
       {/* Live availability note */}
       <div className="pt-2 text-xs text-[var(--text-muted)] flex items-center gap-2">
-        <Sparkles className="w-3.5 h-3.5 text-[var(--accent-green)] shrink-0" />
-        <span>{profile.availability}</span>
+        {/* <Sparkles className="w-3.5 h-3.5 text-[var(--accent-green)] shrink-0" /> */}
+        {/* <span>{profile.availability}</span> */}
+        {/* <span>I am definitely the curious one</span> */}
       </div>
     </div>
   );

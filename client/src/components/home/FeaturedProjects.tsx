@@ -17,9 +17,9 @@ export function FeaturedProjects({ projects }: FeaturedProjectsProps) {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <SectionHeading
             number="02"
-            tag="FEATURED WORK"
-            title="PINNED PROJECTS"
-            subtitle="Curated spotlight of pinned open-source repositories synchronized directly with GitHub."
+            tag="My WORK"
+            title="PROJECTS"
+            // subtitle="Curated spotlight of pinned open-source repositories synchronized directly with GitHub."
             className="mb-0 sm:mb-0"
           />
 
@@ -27,10 +27,10 @@ export function FeaturedProjects({ projects }: FeaturedProjectsProps) {
             href="/projects"
             variant="outline"
             size="md"
-            icon={<ArrowRight className="w-4 h-4" />}
+            
             className="self-start sm:self-auto shrink-0"
           >
-            VIEW ALL PINNED
+            Project I am working on
           </Button>
         </div>
 

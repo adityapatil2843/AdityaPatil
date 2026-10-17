@@ -26,7 +26,7 @@ export function SkillCategoryCard({ category }: SkillCategoryCardProps) {
   };
 
   return (
-    <div className="terminal-box terminal-box-hover p-5 sm:p-6 border border-[var(--border-color)] flex flex-col h-full">
+    <div className="terminal-box terminal-box-hover p-5 sm:p-6 border rounded-2xl border-[var(--border-color)] flex flex-col h-full">
       {/* Category Header */}
       <div className="flex items-center gap-2 pb-3 mb-3 border-b border-[var(--border-color)]">
         {getCategoryIcon(category.id)}

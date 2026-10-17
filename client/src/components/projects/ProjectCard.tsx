@@ -24,10 +24,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
   };
 
   return (
-    <div className="terminal-box terminal-box-hover flex flex-col h-full border border-[var(--border-color)] p-5 sm:p-6 transition-all duration-200 group">
+    <div className="terminal-box terminal-box-hover flex flex-col h-full border border-[var(--border-color)] p-5 sm:p-6 transition-all duration-200 group rounded-xl">
       {/* Top Meta Bar */}
-      <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-[var(--border-color)] text-xs font-mono">
-        <div className="flex items-center gap-2">
+      <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-[var(--border-color)] text-xs font-mono">
+        {/* <div className="flex items-center gap-2">
           {getCategoryIcon(project.category)}
           <Badge
             variant={
@@ -43,9 +43,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
           >
             {project.category}
           </Badge>
-        </div>
+        </div> */}
 
-        <div className="flex items-center gap-2.5 text-[11px] text-[var(--text-muted)]">
+        {/* <div className="flex items-center gap-2.5 text-[11px] text-[var(--text-muted)]">
           {project.stars !== undefined && project.stars > 0 && (
             <span className="flex items-center gap-1 text-amber-500">
               <Star className="w-3 h-3 fill-current" />
@@ -64,7 +64,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           ) : project.featured ? (
             <span className="text-[var(--accent-green)] font-bold">★ FEATURED</span>
           ) : null}
-        </div>
+        </div> */}
       </div>
 
       {/* Project Title & Tagline */}
@@ -72,18 +72,18 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <h3 className="text-lg sm:text-xl font-mono font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-green)] transition-colors">
           {project.title}
         </h3>
-        <p className="text-xs text-[var(--accent-green)] font-mono mt-0.5">
+        {/* <p className="text-xs text-[var(--accent-green)] font-mono mt-0.5">
           {project.tagline}
-        </p>
+        </p> */}
       </div>
 
       {/* Description */}
-      <p className="text-xs sm:text-sm text-[var(--text-muted)] font-mono leading-relaxed mb-4 line-clamp-3">
+      {/* <p className="text-xs sm:text-sm text-[var(--text-muted)] font-mono leading-relaxed mb-4 line-clamp-3">
         {project.description}
-      </p>
+      </p> */}
 
       {/* Key Highlights / Features */}
-      {project.features && project.features.length > 0 && (
+      {/* {project.features && project.features.length > 0 && (
         <ul className="mb-5 space-y-1.5 text-xs font-mono text-[var(--text-secondary)]">
           {project.features.slice(0, 2).map((feat, idx) => (
             <li key={idx} className="flex items-start gap-1.5">
@@ -92,10 +92,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
             </li>
           ))}
         </ul>
-      )}
+      )} */}
 
       {/* Tech Stack Badges */}
-      <div className="mt-auto pt-4 border-t border-[var(--border-color)]">
+      <div className="mt-auto pt-4 border-[var(--border-color)]">
         <div className="flex flex-wrap gap-1.5 mb-4">
           {(project.technologies || []).map((tech) => (
             <span
