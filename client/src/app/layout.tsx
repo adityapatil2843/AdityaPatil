@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     creator: "@adityapatil",
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: "/small-dev.png",
   },
 };
 

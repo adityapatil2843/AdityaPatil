@@ -15,7 +15,7 @@ export function Hero({ profile }: HeroProps) {
     <section className="relative isolate overflow-hidden border-b border-[var(--border-color)] py-10 sm:py-14 lg:py-20">
   {/* Background */}
   <div className="pointer-events-none absolute inset-0 -z-10">
-    <div className="absolute inset-0 opacity-[0.08] dark:opacity-[0.18]">
+    <div className="absolute inset-0 opacity-[0.1000] dark:opacity-[1000]">
       <Image
         src="/anime/redmoon.gif"
         alt=""
